@@ -1,0 +1,15 @@
+paper:
+  id: capacity-to-absorb-change
+  title: "The Next Software Bottleneck Is the Capacity to Absorb Change"
+  subtitle: "DoWI 8430.01 is published. The next step is making acceleration usable."
+  date: "September 11, 2026"
+  series_tag: "Whitepaper Series"
+  status: published
+
+author:
+  name: "Adam Boas"
+  role: ""
+
+distribution:
+  channel: "Public"
+  disclaimer: "Author's analysis and proposed implementation approach. DoWI 8430.01 is the authoritative policy; the architectures and operating concepts referenced in this paper are independent proposals."
