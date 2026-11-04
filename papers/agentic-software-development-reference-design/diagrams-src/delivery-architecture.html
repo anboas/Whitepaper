@@ -1,0 +1,134 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agentic Software Delivery Architecture</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --fg: #172033;
+    --muted: #596579;
+    --line: #64748b;
+    --navy: #17365d;
+    --blue: #dbeafe;
+    --blue-stroke: #3478b8;
+    --green: #dcfce7;
+    --green-stroke: #2f855a;
+    --gray: #e8edf3;
+    --gray-stroke: #66788a;
+    --gold: #fef3c7;
+    --gold-stroke: #a66b00;
+    --red: #fee2e2;
+    --red-stroke: #a61b2b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font: 16px/1.35 Arial, Helvetica, sans-serif; }
+  main { width: 1600px; height: 900px; margin: 0; }
+  svg { width: 1600px; height: 900px; display: block; }
+  .title { font-size: 34px; font-weight: 700; fill: var(--navy); }
+  .subtitle { font-size: 18px; fill: var(--muted); }
+  .zone-title { font-size: 22px; font-weight: 700; fill: var(--fg); }
+  .label { font-size: 20px; font-weight: 700; fill: var(--fg); }
+  .body { font-size: 18px; fill: var(--fg); }
+  .small { font-size: 15px; fill: var(--muted); }
+  .node { stroke-width: 2; rx: 14; }
+  .edge { stroke: var(--line); stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  .return { stroke: var(--green-stroke); stroke-width: 3; fill: none; stroke-dasharray: 8 6; marker-end: url(#arrow-green); }
+  .boundary { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 9 7; }
+</style>
+<main>
+<svg viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Agentic software delivery architecture and trust boundaries</title>
+  <desc id="desc">A left-to-right architecture shows human tasking, an agent control plane, isolated execution, the software delivery plane, and assurance evidence. Human gates control task approval, merge, and release.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b" />
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f855a" />
+    </marker>
+  </defs>
+
+  <text class="title" x="64" y="58">Agentic Software Delivery Architecture</text>
+  <text class="subtitle" x="64" y="88">The agent operates inside the software factory, through explicit trust boundaries and human-controlled gates.</text>
+
+  <!-- Connectors first -->
+  <path class="edge" d="M290 400 L360 400" />
+  <path class="edge" d="M640 400 L710 400" />
+  <path class="edge" d="M990 400 L1060 400" />
+  <path class="edge" d="M1340 400 L1410 400" />
+  <path class="return" d="M1480 650 C1270 810, 590 810, 220 650" />
+
+  <rect class="boundary" x="340" y="120" width="320" height="590" rx="24" />
+  <text class="small" x="360" y="145">AGENT GOVERNANCE BOUNDARY</text>
+  <rect class="boundary" x="690" y="120" width="320" height="590" rx="24" />
+  <text class="small" x="710" y="145">EPHEMERAL EXECUTION BOUNDARY</text>
+  <rect class="boundary" x="1040" y="120" width="320" height="590" rx="24" />
+  <text class="small" x="1060" y="145">SOFTWARE FACTORY BOUNDARY</text>
+
+  <rect class="node" x="50" y="245" width="240" height="310" fill="var(--blue)" stroke="var(--blue-stroke)" />
+  <text class="zone-title" x="80" y="286">Human Tasking</text>
+  <text class="body" x="80" y="330">Mission outcome</text>
+  <text class="body" x="80" y="362">Task packet</text>
+  <text class="body" x="80" y="394">Acceptance criteria</text>
+  <text class="body" x="80" y="426">Risk tier and scope</text>
+  <text class="body" x="80" y="458">Named reviewers</text>
+  <text class="body" x="80" y="490">Stop conditions</text>
+
+  <rect class="node" x="370" y="175" width="260" height="440" fill="var(--gold)" stroke="var(--gold-stroke)" />
+  <text class="zone-title" x="400" y="216">Agent Control Plane</text>
+  <text class="body" x="400" y="262">Agent + session identity</text>
+  <text class="body" x="400" y="296">Authority profile</text>
+  <text class="body" x="400" y="330">Tool mediation</text>
+  <text class="body" x="400" y="364">Model and version policy</text>
+  <text class="body" x="400" y="398">Network / data policy</text>
+  <text class="body" x="400" y="432">Budget and timeout</text>
+  <text class="body" x="400" y="466">Audit and suspension</text>
+  <text class="body" x="400" y="500">Secrets broker</text>
+  <text class="body" x="400" y="534">Evaluation hooks</text>
+
+  <rect class="node" x="720" y="175" width="260" height="440" fill="var(--green)" stroke="var(--green-stroke)" />
+  <text class="zone-title" x="750" y="216">Isolated Execution Cell</text>
+  <text class="body" x="750" y="262">Ephemeral workspace</text>
+  <text class="body" x="750" y="296">Approved code checkout</text>
+  <text class="body" x="750" y="330">Agent branch / fork</text>
+  <text class="body" x="750" y="364">Constrained egress</text>
+  <text class="body" x="750" y="398">Approved build tools</text>
+  <text class="body" x="750" y="432">Short-lived credentials</text>
+  <text class="body" x="750" y="466">Local tests and scans</text>
+  <text class="body" x="750" y="500">Action telemetry</text>
+  <text class="body" x="750" y="534">Automatic disposal</text>
+
+  <rect class="node" x="1070" y="175" width="260" height="440" fill="var(--gray)" stroke="var(--gray-stroke)" />
+  <text class="zone-title" x="1100" y="216">Delivery Plane</text>
+  <text class="body" x="1100" y="262">Source control</text>
+  <text class="body" x="1100" y="296">Protected branches</text>
+  <text class="body" x="1100" y="330">Clean CI build</text>
+  <text class="body" x="1100" y="364">Tests and policy gates</text>
+  <text class="body" x="1100" y="398">SAST / SCA / secrets</text>
+  <text class="body" x="1100" y="432">SBOM and provenance</text>
+  <text class="body" x="1100" y="466">Artifact registry</text>
+  <text class="body" x="1100" y="500">Deployment and rollback</text>
+  <text class="body" x="1100" y="534">Operational telemetry</text>
+
+  <rect class="node" x="1410" y="245" width="150" height="310" fill="var(--blue)" stroke="var(--blue-stroke)" />
+  <text class="zone-title" x="1430" y="286">Evidence</text>
+  <text class="body" x="1430" y="330">Task</text>
+  <text class="body" x="1430" y="362">Actions</text>
+  <text class="body" x="1430" y="394">Diff</text>
+  <text class="body" x="1430" y="426">Tests</text>
+  <text class="body" x="1430" y="458">Approvals</text>
+  <text class="body" x="1430" y="490">Release</text>
+
+  <rect class="node" x="274" y="145" width="120" height="58" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text x="334" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red-stroke)">TASK GATE</text>
+  <rect class="node" x="965" y="145" width="120" height="58" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text x="1025" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red-stroke)">MERGE GATE</text>
+  <rect class="node" x="1305" y="145" width="130" height="58" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text x="1370" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red-stroke)">RELEASE GATE</text>
+
+  <rect x="50" y="760" width="1510" height="90" rx="14" fill="#ffffff" stroke="var(--green-stroke)" stroke-width="2" />
+  <text class="label" x="80" y="798">Continuous evidence loop</text>
+  <text class="body" x="80" y="829">Every task returns an auditable record to product, engineering, cyber, and authorization stakeholders. Evidence is exported to government-controlled storage.</text>
+</svg>
+</main>

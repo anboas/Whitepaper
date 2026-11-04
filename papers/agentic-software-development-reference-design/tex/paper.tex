@@ -4,6 +4,7 @@
 \documentclass[11pt]{article}
 
 \input{tex/paper_preamble.tex}
+\usepackage{pdflscape}
 
 \newcommand{\PaperTitle}{Agentic Software Development}
 \newcommand{\PaperSubtitle}{A Desk Reference for Department of War Delivery Teams}
@@ -111,6 +112,15 @@ Cyber, test, safety, and authorization & Risk controls, independent verification
 Operations and users & Operational feedback, incident signals, mission effectiveness, and sustainment priorities\\
 \end{tabularx}
 \end{center}
+
+\begin{landscape}
+\begin{center}
+  \includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{papers/agentic-software-development-reference-design/diagrams/team-operating-model.png}
+  \vspace{0.4\baselineskip}
+
+  {\small\textbf{Figure 1.} The agent-enabled product team adds bounded execution capacity while preserving explicit human decision rights.}
+\end{center}
+\end{landscape}
 
 \subsection{The Two-Owner Rule}
 
@@ -252,6 +262,15 @@ Evidence and operations & Immutable activity log, pull-request record, approval,
 \end{tabularx}
 \end{center}
 
+\begin{landscape}
+\begin{center}
+  \includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{papers/agentic-software-development-reference-design/diagrams/delivery-architecture.png}
+  \vspace{0.4\baselineskip}
+
+  {\small\textbf{Figure 2.} Reference architecture for agentic delivery across governance, execution, software-factory, and evidence boundaries.}
+\end{center}
+\end{landscape}
+
 \subsection{Trust Boundaries}
 
 At minimum, the design should distinguish five boundaries:
@@ -300,6 +319,15 @@ The default posture for an initial DoW deployment should be:
   \item \textbf{Measure and learn.} The team captures acceptance, correction, failure, review effort, incidents, and mission effect.
 \end{enumerate}
 
+\begin{landscape}
+\begin{center}
+  \includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{papers/agentic-software-development-reference-design/diagrams/delegated-work-lifecycle.png}
+  \vspace{0.4\baselineskip}
+
+  {\small\textbf{Figure 3.} Delegated work proceeds through explicit task, merge, and release gates, followed by a measured feedback loop.}
+\end{center}
+\end{landscape}
+
 \subsection{Minimum Human Decision Gates}
 
 Humans should retain explicit decision rights for:
@@ -347,6 +375,15 @@ The case thread suggests a stronger model than buying isolated user seats. A clo
 \subsection{The Implementation Hypothesis}
 
 The strongest initial NAVAIR pattern would be a shared brokered service with program-level enclaves. The Cloud Broker would operate the common control and integration plane. Each program or product team would retain ownership of its repositories, backlog, acceptance criteria, code review, risk, and release. Agents would work in isolated environments, use program-scoped access, and return pull requests with evidence.
+
+\begin{landscape}
+\begin{center}
+  \includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{papers/agentic-software-development-reference-design/diagrams/navair-cloud-broker-hypothesis.png}
+  \vspace{0.4\baselineskip}
+
+  {\small\textbf{Figure 4.} Draft NAVAIR Cloud Broker implementation hypothesis. Shared controls and integrations support program-scoped agent execution without transferring program accountability.}
+\end{center}
+\end{landscape}
 
 The first workloads should be brownfield and evidence-rich: vulnerability remediation, test expansion, dependency upgrades, documentation, CI repair, modernization batches, and repeatable sustainment work. This matches Cognition's own published assessment that Devin performs best on clear tasks with verifiable outcomes and still requires human review when requirements are ambiguous or quality is difficult to verify [12].
 

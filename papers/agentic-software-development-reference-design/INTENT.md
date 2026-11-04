@@ -22,6 +22,7 @@
 - Role impacts cover leadership, product, engineering, platform, cyber, test, operations, acquisition, and authorization.
 - Includes a realistic 30/90/180/365-day adoption path.
 - Includes architecture, controls, metrics, anti-patterns, and desk-reference appendices.
+- Includes print-readable diagrams for the team operating model, delivery architecture, delegated-work lifecycle, and provisional NAVAIR Cloud Broker implementation hypothesis.
 - Vendor performance claims are labeled as vendor-reported.
 - NAVAIR case details that are not publicly confirmed are marked for pre-publication validation.
 - No site publication or public release work is performed.

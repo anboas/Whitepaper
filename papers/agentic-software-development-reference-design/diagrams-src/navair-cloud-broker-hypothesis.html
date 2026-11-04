@@ -1,0 +1,132 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NAVAIR Cloud Broker Implementation Hypothesis</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --fg: #172033;
+    --muted: #596579;
+    --line: #64748b;
+    --navy: #17365d;
+    --blue: #dbeafe;
+    --blue-stroke: #3478b8;
+    --green: #dcfce7;
+    --green-stroke: #2f855a;
+    --gray: #e8edf3;
+    --gray-stroke: #66788a;
+    --gold: #fef3c7;
+    --gold-stroke: #a66b00;
+    --red: #fee2e2;
+    --red-stroke: #a61b2b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font: 16px/1.35 Arial, Helvetica, sans-serif; }
+  main { width: 1600px; height: 900px; margin: 0; }
+  svg { width: 1600px; height: 900px; display: block; }
+  .title { font-size: 34px; font-weight: 700; fill: var(--navy); }
+  .subtitle { font-size: 18px; fill: var(--muted); }
+  .zone-title { font-size: 22px; font-weight: 700; fill: var(--fg); }
+  .label { font-size: 20px; font-weight: 700; fill: var(--fg); }
+  .body { font-size: 18px; fill: var(--fg); }
+  .small { font-size: 15px; fill: var(--muted); }
+  .node { stroke-width: 2; rx: 14; }
+  .edge { stroke: var(--line); stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  .return { stroke: var(--green-stroke); stroke-width: 3; fill: none; stroke-dasharray: 9 7; marker-end: url(#arrow-green); }
+  .boundary { fill: none; stroke-width: 2; stroke-dasharray: 10 8; }
+</style>
+<main>
+<svg viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Draft NAVAIR Cloud Broker implementation hypothesis</title>
+  <desc id="desc">Cognition and Sabre support connect through a NAVAIR Cloud Broker shared control plane to program enclaves. Program teams retain pull request review and release authority while assurance stakeholders receive evidence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b" />
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f855a" />
+    </marker>
+  </defs>
+
+  <text class="title" x="64" y="58">NAVAIR Cloud Broker: Draft Implementation Hypothesis</text>
+  <text class="subtitle" x="64" y="88">A shared integration and control plane enables agentic engineering while programs retain code, risk, and release ownership.</text>
+
+  <!-- Connectors first -->
+  <path class="edge" d="M370 340 L470 340" />
+  <path class="edge" d="M1040 285 L1140 285" />
+  <path class="edge" d="M1040 500 L1140 500" />
+  <path class="edge" d="M1390 285 L1490 355" />
+  <path class="edge" d="M1390 500 L1490 430" />
+  <path class="return" d="M1240 645 C1040 790, 650 790, 760 640" />
+
+  <rect class="boundary" x="40" y="125" width="360" height="560" rx="24" stroke="var(--gold-stroke)" />
+  <text class="small" x="60" y="150">EXTERNAL / PARTNER SERVICES</text>
+  <rect class="boundary" x="440" y="125" width="630" height="560" rx="24" stroke="var(--blue-stroke)" />
+  <text class="small" x="460" y="150">NAVAIR SHARED SERVICE BOUNDARY</text>
+  <rect class="boundary" x="1110" y="125" width="320" height="560" rx="24" stroke="var(--green-stroke)" />
+  <text class="small" x="1130" y="150">PROGRAM ENCLAVES</text>
+
+  <rect class="node" x="70" y="185" width="300" height="185" fill="var(--gold)" stroke="var(--gold-stroke)" />
+  <text class="zone-title" x="100" y="225">Cognition / Devin</text>
+  <text class="body" x="100" y="266">Agent platform and models</text>
+  <text class="body" x="100" y="298">Product security and updates</text>
+  <text class="body" x="100" y="330">Evaluation and usage controls</text>
+
+  <rect class="node" x="70" y="405" width="300" height="185" fill="var(--gold)" stroke="var(--gold-stroke)" />
+  <text class="zone-title" x="100" y="445">Sabre Systems</text>
+  <text class="body" x="100" y="486">Integration and onboarding</text>
+  <text class="body" x="100" y="518">Forward-deployed engineering</text>
+  <text class="body" x="100" y="550">Workflow design and knowledge transfer</text>
+
+  <rect class="node" x="470" y="185" width="570" height="455" fill="var(--blue)" stroke="var(--blue-stroke)" />
+  <text class="zone-title" x="505" y="225">NAVAIR Cloud Broker Shared Control Plane</text>
+
+  <rect class="node" x="505" y="255" width="235" height="105" fill="#ffffff" stroke="var(--blue-stroke)" />
+  <text class="label" x="530" y="290">Identity and Policy</text>
+  <text class="small" x="530" y="320">Agent registry • RBAC • authority</text>
+  <text class="small" x="530" y="342">session limits • suspension</text>
+
+  <rect class="node" x="770" y="255" width="235" height="105" fill="#ffffff" stroke="var(--blue-stroke)" />
+  <text class="label" x="795" y="290">Brokered Access</text>
+  <text class="small" x="795" y="320">Network • repositories • tools</text>
+  <text class="small" x="795" y="342">secrets • approved packages</text>
+
+  <rect class="node" x="505" y="395" width="235" height="105" fill="#ffffff" stroke="var(--blue-stroke)" />
+  <text class="label" x="530" y="430">Execution Service</text>
+  <text class="small" x="530" y="460">Ephemeral workspaces • isolation</text>
+  <text class="small" x="530" y="482">budgets • telemetry • disposal</text>
+
+  <rect class="node" x="770" y="395" width="235" height="105" fill="#ffffff" stroke="var(--blue-stroke)" />
+  <text class="label" x="795" y="430">Evidence Service</text>
+  <text class="small" x="795" y="460">Tasks • actions • tests • scans</text>
+  <text class="small" x="795" y="482">approvals • release • records export</text>
+
+  <rect class="node" x="505" y="535" width="500" height="75" fill="#ffffff" stroke="var(--blue-stroke)" />
+  <text class="label" x="530" y="570">Reusable onboarding patterns</text>
+  <text class="small" x="530" y="595">Approved integrations • task templates • evaluations • control inheritance • dashboards</text>
+
+  <rect class="node" x="1140" y="185" width="250" height="200" fill="var(--green)" stroke="var(--green-stroke)" />
+  <text class="zone-title" x="1170" y="225">Program Team A</text>
+  <text class="body" x="1170" y="264">Backlog and task packets</text>
+  <text class="body" x="1170" y="296">Repositories and CI/CD</text>
+  <text class="body" x="1170" y="328">Code-owner merge gate</text>
+  <text class="body" x="1170" y="360">Program release authority</text>
+
+  <rect class="node" x="1140" y="420" width="250" height="200" fill="var(--green)" stroke="var(--green-stroke)" />
+  <text class="zone-title" x="1170" y="460">Program Team B</text>
+  <text class="body" x="1170" y="499">Separate data and authority</text>
+  <text class="body" x="1170" y="531">Repositories and CI/CD</text>
+  <text class="body" x="1170" y="563">Code-owner merge gate</text>
+  <text class="body" x="1170" y="595">Program release authority</text>
+
+  <rect class="node" x="1470" y="285" width="100" height="235" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text transform="translate(1510 495) rotate(-90)" font-size="17" font-weight="700" fill="var(--red-stroke)">ISSM • AO • TEST • RECORDS</text>
+
+  <rect x="70" y="735" width="1460" height="96" rx="14" fill="var(--navy)" />
+  <text x="800" y="774" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Cloud Broker: shared control, integration, and evidence</text>
+  <text x="800" y="805" text-anchor="middle" font-size="17" fill="#ffffff">Program teams: mission context, backlog, code ownership, risk decisions, merge, and release</text>
+
+  <text class="small" x="70" y="870">Draft case architecture. Validate contract scope, service components, deployment topology, impact levels, and outcomes before publication.</text>
+</svg>
+</main>

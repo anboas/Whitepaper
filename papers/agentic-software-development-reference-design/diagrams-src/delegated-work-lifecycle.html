@@ -1,0 +1,122 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Delegated Work Lifecycle</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --fg: #172033;
+    --muted: #596579;
+    --line: #64748b;
+    --navy: #17365d;
+    --blue: #dbeafe;
+    --blue-stroke: #3478b8;
+    --green: #dcfce7;
+    --green-stroke: #2f855a;
+    --gray: #e8edf3;
+    --gray-stroke: #66788a;
+    --gold: #fef3c7;
+    --gold-stroke: #a66b00;
+    --red: #fee2e2;
+    --red-stroke: #a61b2b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font: 16px/1.35 Arial, Helvetica, sans-serif; }
+  main { width: 1600px; height: 900px; margin: 0; }
+  svg { width: 1600px; height: 900px; display: block; }
+  .title { font-size: 34px; font-weight: 700; fill: var(--navy); }
+  .subtitle { font-size: 18px; fill: var(--muted); }
+  .step { font-size: 22px; font-weight: 700; fill: var(--fg); }
+  .body { font-size: 18px; fill: var(--fg); }
+  .small { font-size: 15px; fill: var(--muted); }
+  .node { stroke-width: 2; rx: 16; }
+  .edge { stroke: var(--line); stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  .feedback { stroke: var(--green-stroke); stroke-width: 3; fill: none; stroke-dasharray: 9 7; marker-end: url(#arrow-green); }
+</style>
+<main>
+<svg viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Delegated work lifecycle</title>
+  <desc id="desc">A seven-step lifecycle shows framing, classification, context, execution, verification, review, and release. Human gates occur at classification, merge, and release, followed by a feedback loop.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b" />
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2f855a" />
+    </marker>
+  </defs>
+
+  <text class="title" x="64" y="58">Delegated Work Lifecycle</text>
+  <text class="subtitle" x="64" y="88">Work moves through bounded delegation, independent proof, and explicit human decisions.</text>
+
+  <!-- Connectors first -->
+  <path class="edge" d="M350 255 L430 255" />
+  <path class="edge" d="M740 255 L820 255" />
+  <path class="edge" d="M1130 255 L1210 255" />
+  <path class="edge" d="M1365 365 L1365 505" />
+  <path class="edge" d="M1210 615 L1130 615" />
+  <path class="edge" d="M820 615 L740 615" />
+  <path class="edge" d="M430 615 L350 615" />
+  <path class="feedback" d="M195 505 C80 445, 80 325, 195 365" />
+
+  <rect class="node" x="70" y="145" width="280" height="220" fill="var(--blue)" stroke="var(--blue-stroke)" />
+  <text class="step" x="100" y="190">1. Frame Outcome</text>
+  <text class="body" x="100" y="230">User or mission result</text>
+  <text class="body" x="100" y="262">Scope and constraints</text>
+  <text class="body" x="100" y="294">Accountable owners</text>
+  <text class="small" x="100" y="335">Human-led</text>
+
+  <rect class="node" x="430" y="145" width="310" height="220" fill="var(--gold)" stroke="var(--gold-stroke)" />
+  <text class="step" x="460" y="190">2. Classify and Approve</text>
+  <text class="body" x="460" y="230">Suitability and consequence</text>
+  <text class="body" x="460" y="262">Data and authorization boundary</text>
+  <text class="body" x="460" y="294">Required review and stop rules</text>
+  <text class="small" x="460" y="335">HUMAN TASK GATE</text>
+
+  <rect class="node" x="820" y="145" width="310" height="220" fill="var(--blue)" stroke="var(--blue-stroke)" />
+  <text class="step" x="850" y="190">3. Package Context</text>
+  <text class="body" x="850" y="230">Task packet and examples</text>
+  <text class="body" x="850" y="262">Acceptance criteria and tests</text>
+  <text class="body" x="850" y="294">Authority profile and proof</text>
+  <text class="small" x="850" y="335">Human-authored, version controlled</text>
+
+  <rect class="node" x="1210" y="145" width="310" height="220" fill="var(--green)" stroke="var(--green-stroke)" />
+  <text class="step" x="1240" y="190">4. Execute in Sandbox</text>
+  <text class="body" x="1240" y="230">Inspect, plan, edit, and test</text>
+  <text class="body" x="1240" y="262">Scoped tools and credentials</text>
+  <text class="body" x="1240" y="294">Branch / pull request and evidence</text>
+  <text class="small" x="1240" y="335">Agent-executed, observed</text>
+
+  <rect class="node" x="1210" y="505" width="310" height="220" fill="var(--gray)" stroke="var(--gray-stroke)" />
+  <text class="step" x="1240" y="550">5. Verify Independently</text>
+  <text class="body" x="1240" y="590">Clean build and tests</text>
+  <text class="body" x="1240" y="622">Security and policy gates</text>
+  <text class="body" x="1240" y="654">SBOM, provenance, signed artifact</text>
+  <text class="small" x="1240" y="695">Pipeline-enforced</text>
+
+  <rect class="node" x="820" y="505" width="310" height="220" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text class="step" x="850" y="550">6. Review and Accept</text>
+  <text class="body" x="850" y="590">Intent, design, code, and tests</text>
+  <text class="body" x="850" y="622">Security and operational impact</text>
+  <text class="body" x="850" y="654">Accept, correct, or reject</text>
+  <text class="small" x="850" y="695">HUMAN MERGE GATE</text>
+
+  <rect class="node" x="430" y="505" width="310" height="220" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text class="step" x="460" y="550">7. Release and Observe</text>
+  <text class="body" x="460" y="590">Approved deployment</text>
+  <text class="body" x="460" y="622">Telemetry and rollback</text>
+  <text class="body" x="460" y="654">Mission and user feedback</text>
+  <text class="small" x="460" y="695">HUMAN RELEASE GATE</text>
+
+  <rect class="node" x="70" y="505" width="280" height="220" fill="var(--green)" stroke="var(--green-stroke)" />
+  <text class="step" x="100" y="550">8. Measure and Learn</text>
+  <text class="body" x="100" y="590">Accepted work and cycle time</text>
+  <text class="body" x="100" y="622">Review burden and correction</text>
+  <text class="body" x="100" y="654">Quality, security, and cost</text>
+  <text class="small" x="100" y="695">Update task patterns and controls</text>
+
+  <rect x="300" y="782" width="1000" height="66" rx="12" fill="var(--navy)" />
+  <text x="800" y="823" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">No task bypasses independent verification. No consequential decision loses a named human owner.</text>
+</svg>
+</main>

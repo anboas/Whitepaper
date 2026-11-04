@@ -1,0 +1,109 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent-Enabled Product Team</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --fg: #172033;
+    --muted: #596579;
+    --line: #64748b;
+    --navy: #17365d;
+    --blue: #dbeafe;
+    --blue-stroke: #3478b8;
+    --green: #dcfce7;
+    --green-stroke: #2f855a;
+    --gray: #e8edf3;
+    --gray-stroke: #66788a;
+    --gold: #fef3c7;
+    --gold-stroke: #a66b00;
+    --red: #fee2e2;
+    --red-stroke: #a61b2b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font: 16px/1.35 Arial, Helvetica, sans-serif; }
+  main { width: 1600px; height: 900px; margin: 0; }
+  svg { width: 1600px; height: 900px; display: block; }
+  .title { font-size: 34px; font-weight: 700; fill: var(--navy); }
+  .subtitle { font-size: 18px; fill: var(--muted); }
+  .zone-title { font-size: 22px; font-weight: 700; fill: var(--fg); }
+  .label { font-size: 20px; font-weight: 700; fill: var(--fg); }
+  .body { font-size: 18px; fill: var(--fg); }
+  .small { font-size: 15px; fill: var(--muted); }
+  .node { stroke-width: 2; rx: 14; }
+  .edge { stroke: var(--line); stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  .boundary { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 9 7; }
+</style>
+<main>
+<svg viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Agent-enabled product team operating model</title>
+  <desc id="desc">Four layers show mission and product leadership, engineering stewardship, software engineering agents, and platform assurance. A right-side lane identifies decisions that remain human.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <text class="title" x="64" y="58">Agent-Enabled Product Team</text>
+  <text class="subtitle" x="64" y="88">Agents add execution capacity inside the team. Human accountability and decision rights remain explicit.</text>
+
+  <!-- Connectors first -->
+  <path class="edge" d="M610 236 L610 278" />
+  <path class="edge" d="M610 426 L610 468" />
+  <path class="edge" d="M610 616 L610 658" />
+  <path class="edge" d="M1120 178 L1262 178" />
+  <path class="edge" d="M1120 368 L1262 368" />
+  <path class="edge" d="M1120 558 L1262 558" />
+  <path class="edge" d="M1120 748 L1262 748" />
+
+  <rect class="boundary" x="40" y="110" width="1110" height="690" rx="22" />
+  <text class="small" x="62" y="135">DELIVERY TEAM</text>
+
+  <rect class="node" x="70" y="145" width="1050" height="92" fill="var(--blue)" stroke="var(--blue-stroke)" />
+  <text class="zone-title" x="100" y="180">1. Mission and Product Leadership</text>
+  <text class="body" x="100" y="211">Mission owner  •  Program manager  •  Product manager  •  Product owner  •  Delivery lead</text>
+
+  <rect class="node" x="70" y="279" width="1050" height="148" fill="var(--gold)" stroke="var(--gold-stroke)" />
+  <text class="zone-title" x="100" y="316">2. Engineering Stewardship</text>
+  <text class="body" x="100" y="350">Chief engineer / architect  •  Senior engineers  •  Software engineers  •  Test engineers</text>
+  <text class="body" x="100" y="380">AppSec  •  SRE / operations  •  Configuration management  •  Knowledge / context owners</text>
+  <text class="small" x="100" y="410">Packages context, decomposes work, reviews evidence, owns accepted code, and resolves exceptions.</text>
+
+  <rect class="node" x="70" y="469" width="1050" height="148" fill="var(--green)" stroke="var(--green-stroke)" />
+  <text class="zone-title" x="100" y="506">3. Software Engineering Agent Capacity</text>
+  <text class="body" x="100" y="540">Bounded implementation  •  Tests  •  Remediation  •  Migration  •  Documentation  •  Analysis</text>
+  <text class="body" x="100" y="572">Works from task packets, uses a scoped identity, produces branches / pull requests, and returns proof.</text>
+  <text class="small" x="100" y="601">Agents are execution capacity, not accountable actors.</text>
+
+  <rect class="node" x="70" y="659" width="1050" height="141" fill="var(--gray)" stroke="var(--gray-stroke)" />
+  <text class="zone-title" x="100" y="696">4. Platform, Cyber, and Assurance</text>
+  <text class="body" x="100" y="730">Cloud broker  •  DevSecOps platform  •  Identity  •  Secrets  •  CI/CD  •  Policy  •  Evidence</text>
+  <text class="body" x="100" y="762">ISSO / ISSM  •  Authorizing official  •  Acquisition  •  Records  •  Independent test</text>
+
+  <rect x="1220" y="110" width="340" height="690" rx="22" fill="#ffffff" stroke="var(--red-stroke)" stroke-width="2" />
+  <text class="zone-title" x="1260" y="145" fill="var(--red-stroke)">Human Decision Rights</text>
+
+  <rect class="node" x="1260" y="160" width="260" height="92" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text class="label" x="1285" y="194">Intent and Priority</text>
+  <text class="small" x="1285" y="222">Mission outcome, scope, funding</text>
+
+  <rect class="node" x="1260" y="315" width="260" height="106" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text class="label" x="1285" y="349">Architecture and Risk</text>
+  <text class="small" x="1285" y="377">Design choices, exceptions,</text>
+  <text class="small" x="1285" y="398">technical and security judgment</text>
+
+  <rect class="node" x="1260" y="505" width="260" height="106" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text class="label" x="1285" y="539">Accept or Reject</text>
+  <text class="small" x="1285" y="567">Code review, product acceptance,</text>
+  <text class="small" x="1285" y="588">merge authority</text>
+
+  <rect class="node" x="1260" y="695" width="260" height="106" fill="var(--red)" stroke="var(--red-stroke)" />
+  <text class="label" x="1285" y="729">Authorize and Release</text>
+  <text class="small" x="1285" y="757">Risk acceptance, deployment,</text>
+  <text class="small" x="1285" y="778">incident command, rollback</text>
+
+  <rect x="70" y="830" width="1450" height="45" rx="10" fill="var(--navy)" />
+  <text x="795" y="859" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Agents execute bounded work. Humans own intent, architecture, risk, merge, and release.</text>
+</svg>
+</main>
