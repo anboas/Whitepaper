@@ -1,0 +1,15 @@
+paper:
+  id: agentic-software-development-reference-design
+  title: "Agentic Software Development"
+  subtitle: "A desk reference for Department of War delivery teams"
+  date: "November 2026"
+  series_tag: "Reference Design Series"
+  status: draft
+
+author:
+  name: "Adam Boas"
+  role: "Cloud Solutions Architect (defense modernization; agentic governance)"
+
+distribution:
+  channel: "Internal draft"
+  disclaimer: "Draft for review. Not for publication. Views are the author's and do not represent official policy."

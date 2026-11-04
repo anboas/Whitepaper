@@ -59,3 +59,70 @@ Use a single `python3 -c` that opens the file in append mode, or ensure the here
 - Tags: bash, heredoc, logging
 
 ---
+
+## [ERR-20261104-001] paper-checkbox-glyph
+
+**Logged**: 2026-11-04T10:25:00-05:00
+**Priority**: low
+**Status**: resolved
+**Area**: docs
+
+### Summary
+The shared paper preamble does not load a package that defines `\square`, so math-style checklist bullets fail PDF compilation.
+
+### Error
+```
+! Undefined control sequence.
+<recently read> \square
+```
+
+### Context
+- A draft paper used `\item[$\square$]` for readiness and review checklists.
+- The document compiled until the first checklist, then stopped.
+
+### Suggested Fix
+Use the preamble-safe `\item[\texttt{[ ]}]` convention for printable checklists, or add a shared checkbox command to the preamble in a separate backwards-compatible change.
+
+### Metadata
+- Reproducible: yes
+- Related Files: papers/agentic-software-development-reference-design/tex/paper.tex
+- Tags: latex, checklist, preamble
+
+### Resolution
+- **Resolved**: 2026-11-04T10:25:00-05:00
+- **Notes**: Replaced the unsupported glyph with a text checkbox that requires no additional package.
+
+---
+
+## [ERR-20261104-002] local-qpdf-unavailable
+
+**Logged**: 2026-11-04T10:29:00-05:00
+**Priority**: low
+**Status**: resolved
+**Area**: infra
+
+### Summary
+Local PDF linearization could not run because `qpdf` is not installed on the workspace host.
+
+### Error
+```
+/bin/bash: qpdf: command not found
+```
+
+### Context
+- The paper PDF had already compiled successfully with embedded fonts and extractable text.
+- CI explicitly installs `qpdf` before its PDF optimization step, but the local host does not.
+
+### Suggested Fix
+Treat local linearization as optional. Run the repository CI for release artifacts, or install `qpdf` only when local optimized delivery is required.
+
+### Metadata
+- Reproducible: yes
+- Related Files: .github/workflows/build-papers.yml
+- Tags: pdf, qpdf, local-build
+
+### Resolution
+- **Resolved**: 2026-11-04T10:29:00-05:00
+- **Notes**: Kept the valid unoptimized local PDF for draft review; no publication was attempted.
+
+---

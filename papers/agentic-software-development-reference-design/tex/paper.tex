@@ -1,0 +1,782 @@
+% =========================================================
+% Reference Design: Agentic Software Development
+% =========================================================
+\documentclass[11pt]{article}
+
+\input{tex/paper_preamble.tex}
+
+\newcommand{\PaperTitle}{Agentic Software Development}
+\newcommand{\PaperSubtitle}{A Desk Reference for Department of War Delivery Teams}
+\newcommand{\AuthorName}{Adam Boas}
+\newcommand{\AuthorRole}{Cloud Solutions Architect (defense modernization; agentic governance)}
+\newcommand{\PaperDate}{November 2026}
+\renewcommand{\ShortTitle}{Agentic Software Development}
+\renewcommand{\DocVersion}{v0.1 draft}
+\renewcommand{\PaperDistribution}{Draft -- Not for Publication}
+
+\begin{document}
+
+\makepapercover
+
+{\small\renewcommand{\baselinestretch}{0.96}\selectfont\tableofcontents}
+\newpage
+
+\begin{execsummary}
+Agentic software development changes the unit of delivery. A software team no longer produces only through human attention and manual execution. It can delegate bounded work to software engineering agents that inspect code, plan changes, edit files, run tests, open pull requests, analyze failures, and prepare evidence. The agent adds execution capacity. The human team retains intent, architecture, judgment, accountability, and release authority.
+
+This reference design gives Department of War teams an operating model for that shift. It is deliberately centered on teams and roles, not product demos. It defines what changes for program leaders, product managers, architects, engineers, platform teams, testers, cyber personnel, authorizing officials, contracting officers, and operators. It identifies work that is suitable for agents, establishes a controlled delivery architecture, and places agent activity inside the same repositories, pipelines, identity boundaries, security controls, and evidence systems used by the rest of the software factory.
+
+The recommended model is supervised delegation through pull requests. Agents receive explicit task packets, isolated execution environments, least-privilege access, deterministic verification, and bounded authority. They do not receive production credentials, merge authority, or permission to waive controls. Humans approve intent, architecture, risk acceptance, and release. Pipelines enforce tests, policy, provenance, security scanning, and deployment gates.
+
+Implementation should begin with brownfield work that is clear, reversible, and objectively verifiable: test generation, dependency upgrades, vulnerability remediation, documentation, small defects, migration patterns, and backlog hygiene. Teams should measure accepted outcomes, review burden, escaped defects, cycle time, and mission value, not generated code volume.
+
+The near-term opportunity is credible. Cognition publicly reports government use of its software engineering platform, AWS GovCloud availability for Devin, and a FedRAMP High In-Process status for the full platform. A practitioner brief further identifies a Sabre Systems and Cognition effort to implement Devin at the NAVAIR Cloud Broker. That effort is used here as an emerging case thread, with customer-specific scope and results reserved for confirmation before any public release.
+\end{execsummary}
+
+\section{How to Use This Reference Design}
+
+This document is a desk reference for teams making four decisions:
+
+\begin{enumerate}
+  \item \textbf{What work should an agent perform?}
+  \item \textbf{Who remains responsible for each decision and outcome?}
+  \item \textbf{What technical and governance controls must surround the work?}
+  \item \textbf{How should the team prove that the deployment improves delivery without increasing unacceptable risk?}
+\end{enumerate}
+
+The main body provides the operating model. The appendices provide reusable artifacts for a pilot charter, task packet, authority profile, pull-request review, and readiness decision. A team can adopt those artifacts without buying any particular vendor product.
+
+The design applies to government personnel, military personnel, support contractors, software factories, cloud brokers, program offices, and mixed teams. It applies to custom development, platform engineering, sustainment, modernization, cyber remediation, and digital engineering workflows. It does not authorize an agent for operational decision-making, weapon functions, or production changes outside an approved software delivery process.
+
+\begin{calloutquote}
+The agent may perform engineering work. The team still owns the software.
+\end{calloutquote}
+
+\section{Operating Thesis and Definitions}
+
+\subsection{The Operating Thesis}
+
+Agentic development is best understood as supervised delegation inside a software production system. The objective is not to create an unsupervised synthetic developer. The objective is to let a team assign bounded work to an agent, inspect the result, and accept or reject it through normal engineering controls.
+
+This framing matters because it keeps the focus on the delivery system. A strong agent connected to a weak backlog, undocumented architecture, unreliable tests, broad credentials, and an inconsistent pipeline will amplify the weaknesses. A modest agent connected to clear work, stable interfaces, good tests, protected branches, and observable pipelines can create reliable capacity.
+
+Agent adoption therefore exposes engineering maturity. It rewards teams that can express intent, package context, verify outcomes, and automate policy. It penalizes teams that rely on tribal knowledge, manual release steps, shared credentials, hidden dependencies, and heroics.
+
+\subsection{Definitions}
+
+\textbf{Coding assistant.} A model that proposes code or answers questions while a human remains continuously in the loop.
+
+\textbf{Software engineering agent.} A software system that can receive a goal, inspect a codebase, plan work, use development tools, modify artifacts, execute tests, and return a result for review.
+
+\textbf{Agentic software development.} A delivery model in which software engineering agents perform bounded work inside a governed product and platform environment.
+
+\textbf{Task packet.} The version-controlled specification given to an agent, including purpose, scope, constraints, context, acceptance criteria, allowed tools, prohibited actions, and proof requirements.
+
+\textbf{Authority profile.} The machine-readable statement of what an agent may access and do during a task.
+
+\textbf{Proof of work.} The evidence that a task completed successfully, such as test results, diffs, scan results, screenshots, build logs, performance comparisons, and reviewer disposition.
+
+\textbf{Human decision gate.} A required decision by an accountable person before work can merge, deploy, change risk posture, or affect an operational environment.
+
+\subsection{The Adoption Spectrum}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.20\textwidth}X X}
+\textbf{Mode} & \textbf{Agent Behavior} & \textbf{Human Role}\\\hline
+Assist & Suggests code, tests, explanations, or documentation & Continuously directs and edits\\
+Delegate & Completes a bounded task and opens a pull request & Defines task, reviews evidence, accepts or rejects\\
+Orchestrate & Runs multiple bounded tasks across a backlog & Prioritizes, assigns, supervises, resolves exceptions\\
+Operate & Performs recurring engineering workflows within policy & Governs authority, monitors outcomes, approves consequential changes\\
+\end{tabularx}
+\end{center}
+
+Most DoW teams should begin in Delegate mode. Orchestrate mode requires mature task definition, evaluation, identity, platform controls, and management of work in progress. Operate mode should be reserved for narrow, repetitive workflows with strong verification and clear rollback.
+
+\section{Team Operating Model}
+
+\subsection{The Agent-Enabled Product Team}
+
+The basic team remains a cross-functional product team. Agents add a new execution layer; they do not erase product, architecture, security, test, operations, or mission functions.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.25\textwidth}X}
+\textbf{Layer} & \textbf{Primary Responsibilities}\\\hline
+Mission and program leadership & Outcomes, priorities, resources, risk appetite, acquisition, and mission acceptance\\
+Product leadership & User needs, backlog quality, task boundaries, acceptance criteria, and value realization\\
+Engineering leadership & Architecture, design constraints, technical standards, review policy, and decomposition\\
+Human engineers & Ambiguous design, novel implementation, integration judgment, code ownership, review, and mentoring\\
+Software engineering agents & Bounded implementation, analysis, tests, remediation, migration, documentation, and evidence preparation\\
+Platform and DevSecOps & Execution environments, repositories, pipelines, identity, secrets, policy enforcement, observability, and rollback\\
+Cyber, test, safety, and authorization & Risk controls, independent verification, evidence, boundary decisions, and release constraints\\
+Operations and users & Operational feedback, incident signals, mission effectiveness, and sustainment priorities\\
+\end{tabularx}
+\end{center}
+
+\subsection{The Two-Owner Rule}
+
+Every production agent integration should have two named owners:
+
+\begin{itemize}
+  \item \textbf{Mission or product owner:} accountable for whether delegated work is appropriate, valuable, and correctly prioritized.
+  \item \textbf{Technical owner:} accountable for the integration, authority profile, controls, evaluation, monitoring, and retirement.
+\end{itemize}
+
+A vendor is not the accountable owner. The model is not the accountable owner. A general platform office may operate the shared service, but the consuming product team still owns its delegated work and accepted code.
+
+\subsection{Work Moves From Production to Supervision}
+
+Agentic development does not eliminate engineering work. It shifts some work from manual production to specification, decomposition, context management, review, and exception handling. Teams that ignore this shift create invisible labor. Engineers may spend less time typing code and more time writing acceptance criteria, reviewing diffs, improving tests, curating architecture rules, and resolving agent failures.
+
+That is productive if the total system improves. It is wasteful if an agent produces large volumes of low-quality work that require expensive review. The relevant question is not whether the agent generated code. The relevant question is whether the team delivered accepted capability with less elapsed time, lower total effort, and equal or better risk.
+
+\section{Role-by-Role Implications}
+
+\subsection{Leadership, Product, and Delivery Roles}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}X X}
+\textbf{Role} & \textbf{What Changes} & \textbf{What Remains Human}\\\hline
+Program manager & Funds agent capacity, sets adoption boundaries, aligns contracts and outcomes & Mission accountability, resource decisions, risk acceptance, stakeholder commitments\\
+Product manager & Builds an agent-ready roadmap and measures value by accepted outcomes & Product strategy, user discovery, prioritization, tradeoffs, outcome ownership\\
+Product owner & Converts backlog items into explicit task packets and acceptance tests & Scope decisions, acceptance, sequencing, clarification of ambiguous need\\
+Delivery lead & Manages human and agent work in progress, review queues, and exception flow & Team health, coordination, dependency negotiation, escalation\\
+Acquisition lead & Procures outcomes, evidence rights, deployment options, exit, and support & Source selection, contract authority, incentive design, government interests\\
+Mission owner & Defines consequence, operational constraints, and acceptable failure & Operational judgment, mission acceptance, authority to field\\
+\end{tabularx}
+\end{center}
+
+\subsection{Engineering and Platform Roles}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}X X}
+\textbf{Role} & \textbf{What Changes} & \textbf{What Remains Human}\\\hline
+Chief engineer / architect & Publishes architecture constraints in machine-readable form; decomposes systems for safe delegation & Architecture decisions, cross-system tradeoffs, technical risk acceptance\\
+Senior engineer & Supervises complex agent work, designs task patterns, reviews integration effects & Novel design, ambiguous problem solving, deep debugging, code ownership, mentoring\\
+Software engineer & Delegates bounded work, reviews diffs and evidence, improves tests and context & Judgment, accountability for accepted code, collaboration, learning\\
+Junior engineer & Uses agents for explanation, scaffolding, tests, and bounded tickets while learning review discipline & Skill development, understanding, ownership of submitted work\\
+Platform engineer & Provides isolated workspaces, workload identity, policy, telemetry, quotas, and reproducible builds & Platform design, reliability decisions, privileged operations\\
+DevSecOps engineer & Extends pipelines to verify agent provenance, task identity, policy, and evidence & Gate design, exception handling, pipeline ownership\\
+SRE / operator & Uses agents for analysis and proposed remediation under incident policy & Incident command, production changes, service restoration decisions\\
+\end{tabularx}
+\end{center}
+
+\subsection{Test, Cyber, Authorization, and Knowledge Roles}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}X X}
+\textbf{Role} & \textbf{What Changes} & \textbf{What Remains Human}\\\hline
+Test engineer & Converts risk and behavior into executable acceptance checks; evaluates generated tests & Test strategy, coverage judgment, independent acceptance, exploratory testing\\
+Application security & Automates findings-to-fix workflows and tests secure coding behavior & Threat modeling, exploit judgment, security exceptions, adversarial review\\
+ISSO / ISSM & Adds agents, data flows, identities, logging, and vendor dependencies to the authorization view & Control interpretation, risk reporting, continuous monitoring oversight\\
+Authorizing official & Receives explicit boundary, inherited control, residual risk, and monitoring evidence & Authorization and risk acceptance decisions\\
+Configuration manager & Tracks agent-created artifacts, provenance, versions, baselines, and approvals & Baseline authority, release configuration, deviation approval\\
+Knowledge / context engineer & Curates architecture, standards, examples, definitions, and retrieval sources for agents & Source authority, freshness decisions, conflict resolution\\
+Agent supervisor & Monitors task quality, failures, cost, review burden, and authority compliance & Delegation policy, escalation, suspension, retraining, retirement\\
+\end{tabularx}
+\end{center}
+
+\subsection{New Titles Are Optional; New Responsibilities Are Not}
+
+Teams do not need to create a separate job series for every emerging responsibility. Context engineering may be performed by architects, technical writers, product owners, platform engineers, and code owners. Agent supervision may be performed by engineering leads or senior developers. What matters is that the responsibilities are assigned, measured, and resourced.
+
+\section{Task Delegation and Work Selection}
+
+\subsection{The Five-Part Suitability Test}
+
+A task is a strong candidate for delegation when it scores well on five dimensions:
+
+\begin{enumerate}
+  \item \textbf{Clarity:} Can the desired outcome and boundaries be stated before execution?
+  \item \textbf{Context:} Are the relevant repositories, standards, interfaces, examples, and decisions available?
+  \item \textbf{Verifiability:} Can tests, builds, scans, or observable behavior determine whether the work succeeded?
+  \item \textbf{Reversibility:} Can the change be rejected, reverted, rolled back, or isolated cheaply?
+  \item \textbf{Consequence:} Is the impact bounded if the agent is wrong?
+\end{enumerate}
+
+Pilot tasks should have high clarity, context, verifiability, and reversibility, with low or moderate consequence. Ambiguous, irreversible, high-consequence work belongs with humans even when agents assist analysis.
+
+\subsection{Recommended Initial Work}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.23\textwidth}X X}
+\textbf{Work Pattern} & \textbf{Why It Fits} & \textbf{Required Human Gate}\\\hline
+Test generation & Existing behavior and coverage can be inspected; output is reviewable & Test logic and meaningful coverage review\\
+Dependency and framework upgrades & Repetitive pattern; builds and tests provide evidence & Compatibility and release review\\
+Known vulnerability remediation & Finding defines target; scanners and tests support validation & AppSec and code-owner acceptance\\
+Small defect correction & Reproduction and regression test can define success & Code review and product acceptance\\
+Documentation and codebase mapping & Broad analysis with low direct execution consequence & Source-owner validation\\
+Brownfield pattern replication & Existing implementation provides an authoritative example & Architecture and integration review\\
+Migration batches & Repeatable transformation across repositories & Pilot validation, sampling, and release gate\\
+Backlog triage and estimation support & Helps prepare work without deciding priority & Product-owner decision\\
+CI failure analysis & Logs and repeatable runs provide context & Engineer selects and approves remediation\\
+\end{tabularx}
+\end{center}
+
+\subsection{Work to Exclude From Early Pilots}
+
+Do not begin with ambiguous greenfield architecture, safety-critical logic, direct production remediation, cryptographic design, access-control policy, destructive database changes, cross-domain transfer logic, release approval, or changes whose correctness cannot be observed. Agents may assist research and propose options, but accountable humans should make and implement the consequential decisions until the team has evidence supporting a narrower delegation.
+
+\subsection{The Task Packet}
+
+A backlog ticket is rarely sufficient. An agent task packet should contain:
+
+\begin{itemize}
+  \item the mission or user outcome;
+  \item in-scope and out-of-scope files, services, and behaviors;
+  \item architecture rules and authoritative examples;
+  \item functional and nonfunctional acceptance criteria;
+  \item allowed tools, network destinations, data, and credentials;
+  \item prohibited actions;
+  \item required tests, scans, build steps, and evidence;
+  \item stop conditions and escalation questions;
+  \item expected deliverable, normally a branch and pull request;
+  \item accountable reviewer and expiration time.
+\end{itemize}
+
+Clear task packets are not prompt engineering theater. They are executable requirements.
+
+\section{Agentic Delivery Architecture}
+
+\subsection{Reference Architecture}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.23\textwidth}X}
+\textbf{Architecture Layer} & \textbf{Required Capabilities}\\\hline
+Mission and governance & Product outcomes, risk tier, approved use cases, human owners, policy, acquisition terms\\
+Team orchestration & Backlog, task packets, agent assignment, budgets, review queues, escalation, suspension\\
+Agent control plane & Agent identity, authority profile, session policy, model routing, tool mediation, audit, cost limits\\
+Isolated execution plane & Ephemeral workspace, approved code checkout, constrained network, secrets broker, build tools\\
+Software delivery plane & Source control, protected branches, artifact registry, CI/CD, test services, deployment tooling\\
+Verification and assurance & Unit/integration tests, security scans, policy-as-code, provenance, SBOM, independent evaluation\\
+Evidence and operations & Immutable activity log, pull-request record, approval, release record, telemetry, incident and rollback data\\
+\end{tabularx}
+\end{center}
+
+\subsection{Trust Boundaries}
+
+At minimum, the design should distinguish five boundaries:
+
+\begin{enumerate}
+  \item \textbf{User boundary:} who may task or supervise an agent.
+  \item \textbf{Agent boundary:} which identity, model, tools, and authority apply to the session.
+  \item \textbf{Repository boundary:} which code and branches the agent can read or write.
+  \item \textbf{Execution boundary:} where code runs, what network access exists, and which secrets can be requested.
+  \item \textbf{Release boundary:} which signed artifacts may progress toward test and production, under whose approval.
+\end{enumerate}
+
+Agents should not inherit a developer's broad personal access. They should use distinct workload identities and short-lived credentials scoped to the task. Agent sessions should expire. Access should be revoked automatically when the task closes.
+
+\subsection{Default Technical Posture}
+
+The default posture for an initial DoW deployment should be:
+
+\begin{itemize}
+  \item read access only to explicitly selected repositories;
+  \item write access only to an agent-specific branch or fork;
+  \item no merge permission;
+  \item no direct production access;
+  \item no standing credentials;
+  \item constrained outbound network access;
+  \item approved package sources and artifact registries;
+  \item ephemeral workspaces and session-level audit;
+  \item protected branches and required human review;
+  \item deterministic build, test, scan, and provenance gates;
+  \item retained task, action, evidence, review, and disposition records.
+\end{itemize}
+
+\section{Delivery Lifecycle and Control Gates}
+
+\subsection{Nine-Step Delivery Loop}
+
+\begin{enumerate}
+  \item \textbf{Frame the outcome.} Product and mission owners define the user or mission result.
+  \item \textbf{Classify the task.} The team evaluates suitability, consequence, data, system boundary, and review needs.
+  \item \textbf{Package context.} The task packet points to authoritative architecture, examples, standards, and tests.
+  \item \textbf{Issue bounded authority.} The control plane creates an identity, workspace, permissions, budget, and expiration.
+  \item \textbf{Execute and observe.} The agent inspects, plans, changes, tests, and records actions inside the sandbox.
+  \item \textbf{Verify independently.} Pipelines rebuild from clean state, execute tests and scans, and generate evidence.
+  \item \textbf{Review as engineering work.} Code owners inspect intent, design, code, tests, security, and operational impact.
+  \item \textbf{Release through normal authority.} An approved artifact follows the program's deployment gates and rollback plan.
+  \item \textbf{Measure and learn.} The team captures acceptance, correction, failure, review effort, incidents, and mission effect.
+\end{enumerate}
+
+\subsection{Minimum Human Decision Gates}
+
+Humans should retain explicit decision rights for:
+
+\begin{itemize}
+  \item product priority and requirement acceptance;
+  \item architecture and interface changes;
+  \item security exceptions and risk acceptance;
+  \item branch merge for production-bound code;
+  \item release approval and operational deployment;
+  \item authorization boundary changes;
+  \item use of new data classes, models, tools, or external services;
+  \item incident command, rollback, and service restoration;
+  \item expansion of agent authority.
+\end{itemize}
+
+The objective is not to require a human click for every low-risk action. The objective is to place human judgment at consequential decisions while automating evidence and enforcement between them.
+
+\section{Field Thread: Sabre Systems, Cognition, and the NAVAIR Cloud Broker}
+
+\subsection{What Is Known for This Draft}
+
+A practitioner brief supplied for this reference design identifies Sabre Systems as partnering with Cognition to implement Devin at the NAVAIR Cloud Broker. This is a relevant implementation thread because a cloud broker can provide the shared integration, security, and evidence services needed to move from individual coding-assistant use to a governed agentic delivery capability.
+
+Public Cognition material supports the broader feasibility of the pattern. In February 2026, Cognition announced a government offering and stated that its platform was already used in the U.S. Navy, that Devin was available in AWS GovCloud, and that federal customers could receive forward-deployed engineering support [10]. In July 2026, Cognition stated that its full platform was listed as FedRAMP Class D (High) In-Process, while Devin Desktop and CLI were already FedRAMP High Authorized and compatible with IL4, IL5, and IL6 requirements [11]. These are vendor statements and must be checked against the FedRAMP Marketplace, the applicable DoW impact-level authorization, the actual deployment topology, and the customer authorization package.
+
+The public sources reviewed for this draft do not establish the NAVAIR engagement's contract vehicle, production scope, data classes, authorization status, user count, repository count, or measured outcomes. Those details should not be claimed until Sabre Systems, Cognition, or NAVAIR provides releasable confirmation.
+
+\subsection{Why the Cloud Broker Is the Right Integration Point}
+
+The case thread suggests a stronger model than buying isolated user seats. A cloud broker can act as the enterprise integration point for:
+
+\begin{itemize}
+  \item approved deployment patterns and inherited cloud controls;
+  \item tenant, network, and data-plane boundaries;
+  \item workload identity and secrets brokering;
+  \item connections to approved source control, artifact, test, and pipeline services;
+  \item usage budgets, observability, logging, and records export;
+  \item reusable authority profiles and task templates;
+  \item evaluation baselines and program onboarding;
+  \item evidence exchange with ISSM, AO, and continuous-monitoring processes;
+  \item vendor support without transferring government accountability.
+\end{itemize}
+
+\subsection{The Implementation Hypothesis}
+
+The strongest initial NAVAIR pattern would be a shared brokered service with program-level enclaves. The Cloud Broker would operate the common control and integration plane. Each program or product team would retain ownership of its repositories, backlog, acceptance criteria, code review, risk, and release. Agents would work in isolated environments, use program-scoped access, and return pull requests with evidence.
+
+The first workloads should be brownfield and evidence-rich: vulnerability remediation, test expansion, dependency upgrades, documentation, CI repair, modernization batches, and repeatable sustainment work. This matches Cognition's own published assessment that Devin performs best on clear tasks with verifiable outcomes and still requires human review when requirements are ambiguous or quality is difficult to verify [12].
+
+\subsection{Questions to Resolve Before Publication}
+
+\begin{itemize}
+  \item What exactly is Sabre Systems' role: integrator, operator, reseller, forward-deployed engineering partner, or delivery-team user?
+  \item Which Cognition components are in scope: Devin Cloud, Devin Desktop, CLI, API, DeepWiki, security workflows, or multiple components?
+  \item Is the deployment vendor-hosted, customer-data-plane, AWS GovCloud, on-premises, or hybrid?
+  \item Which NAVAIR Cloud Broker services provide identity, source control, CI/CD, artifact storage, logging, and secrets?
+  \item What data classifications, ITAR constraints, and impact levels are approved?
+  \item What authority does an agent receive, and where are human gates enforced?
+  \item What pilot tasks, programs, repositories, and metrics are approved for release?
+  \item What evidence can be shared about cycle time, acceptance, quality, security, review load, and cost?
+\end{itemize}
+
+\begin{calloutquote}
+The defensible story is not that NAVAIR bought an autonomous developer. It is that a cloud broker can turn agentic engineering into a governed shared service for delivery teams.
+\end{calloutquote}
+
+\section{Security, Authorization, and Evidence}
+
+\subsection{Authorization Boundary}
+
+An agentic development capability introduces more than a model. The authorization view should include the control plane, execution environments, model endpoints, source repositories, tool integrations, identity flows, secrets, network paths, artifacts, logs, support access, update mechanisms, and data retention.
+
+FedRAMP status does not by itself authorize a deployment for a DoW workload. The team must verify the exact service offering, authorization package, agency use case, impact level, data type, deployment region, external connections, and shared-responsibility model. ``In-Process'' is not the same as ``Authorized.'' A desktop or CLI authorization does not automatically extend to a cloud agent or every integration.
+
+\subsection{Control Objectives}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.20\textwidth}X X}
+\textbf{Control Area} & \textbf{Required Design} & \textbf{Evidence}\\\hline
+Identity & Unique agent and session identity; no shared human credentials & Identity record, token scope, session owner, revocation log\\
+Access & Repository, tool, data, and branch least privilege & Access policy, authorization decision, denied-action log\\
+Secrets & Brokered, short-lived, task-scoped secrets; no plaintext prompts & Secret reference, issuance and expiration record\\
+Network & Deny by default; approved destinations and package sources & Egress policy, flow logs, dependency provenance\\
+Execution & Isolated and ephemeral workspace with hardened image & Image attestation, session record, disposal evidence\\
+Source control & Agent branch, signed commits where supported, protected main branch & Commit provenance, pull request, reviewer approval\\
+Verification & Clean rebuild, tests, scans, policy checks, SBOM, provenance & Pipeline record and signed artifacts\\
+Release & Human approval, environment separation, rollback & Release authorization, deployment log, rollback result\\
+Monitoring & Agent actions, failures, cost, drift, incidents, and retention & Audit export, dashboards, incident records\\
+Vendor operations & Support access, subprocessors, updates, incident notice, data handling & Contract terms, access log, release notice, audit reports\\
+\end{tabularx}
+\end{center}
+
+\subsection{Secure Software Requirements Still Apply}
+
+NIST's Secure Software Development Framework organizes practices around preparing the organization, protecting software, producing well-secured software, and responding to vulnerabilities [5]. Agents should operate inside those practices. They do not replace them.
+
+The software acquisition pathway, RMF, zero trust, DevSecOps guidance, configuration management, and program-specific safety or airworthiness requirements continue to apply. Agent output is software output. It should be treated according to its consequence and deployment context, not according to the novelty of the tool that produced it.
+
+\subsection{Evidence by Default}
+
+Every delegated task should be reconstructable. The record should answer:
+
+\begin{itemize}
+  \item who assigned the task and why;
+  \item which agent, model, version, and tools were used;
+  \item what repositories, data, network, and credentials were available;
+  \item which task packet and authority profile applied;
+  \item what the agent changed and executed;
+  \item which tests, scans, and evaluations ran;
+  \item who reviewed, approved, rejected, or corrected the work;
+  \item which artifact was released and where;
+  \item what happened after release.
+\end{itemize}
+
+This evidence should come from the control plane, repository, CI/CD system, artifact system, and deployment environment. Screenshots and vendor dashboards alone are insufficient.
+
+\section{Acquisition and Vendor Requirements}
+
+Agentic development should be acquired as an operational capability with measurable outcomes, not as a collection of licenses.
+
+\subsection{Minimum Requirements}
+
+Solicitations, orders, agreements, and onboarding reviews should address:
+
+\begin{itemize}
+  \item exact service components and deployment topology;
+  \item FedRAMP and DoW impact-level status for each component;
+  \item customer-managed or dedicated data-plane options;
+  \item data location, retention, deletion, and model-training restrictions;
+  \item model and subprocessor transparency;
+  \item government ownership of code, task data, evidence, and derived artifacts;
+  \item exportable logs, records, metrics, and configuration;
+  \item identity federation, workload identity, RBAC, and least privilege;
+  \item network isolation, private connectivity, and egress control;
+  \item repository-level access control and branch protection compatibility;
+  \item secrets integration and prohibition on persistent plaintext secrets;
+  \item version notice, change control, regression evaluation, and rollback;
+  \item vulnerability disclosure, incident notification, support access, and forensics;
+  \item evaluation rights using government tasks and representative code;
+  \item pricing based on understandable capacity and usage measures;
+  \item transition assistance, data portability, and exit without lock-in;
+  \item forward-deployed engineering responsibilities and knowledge transfer.
+\end{itemize}
+
+\subsection{Require Proof Against Government Work}
+
+Benchmarks can inform market research, but they do not establish effectiveness on a program's repositories, toolchain, security constraints, or task mix. Require a representative evaluation set with ground truth, controlled access, repeatable runs, and scored outcomes. Include failure analysis, not only successful demos.
+
+\subsection{Preserve Competition at the Control Plane}
+
+Avoid embedding one vendor's identity, task format, logs, or proprietary workflow so deeply that the program cannot evaluate or replace the agent. The government should own the task packets, authority profiles, evaluation cases, repository integrations, evidence schema, and outcome history. Model and agent providers should remain replaceable where practical.
+
+\section{Measures That Matter}
+
+\subsection{Balanced Scorecard}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}X}
+\textbf{Dimension} & \textbf{Recommended Measures}\\\hline
+Mission value & User outcome, capability delivered, backlog risk retired, operational effect\\
+Flow & Lead time, cycle time, queue time, deployment frequency, work in progress\\
+Accepted output & Pull-request acceptance rate, first-pass acceptance, completed work units, abandoned tasks\\
+Human burden & Review minutes, correction time, clarification count, interrupt load, escalation rate\\
+Quality & Escaped defects, rework, rollback, flaky tests, maintainability findings, user-reported defects\\
+Security & Vulnerabilities remediated, new findings introduced, unauthorized attempts, secret exposure, policy violations\\
+Reliability & Task success rate, reproducibility, tool failure, timeout, context failure, regression after model update\\
+Economics & Total cost per accepted work unit, infrastructure and inference cost, avoided labor, support cost\\
+Learning & Time to agent-ready task, reuse of task patterns, test maturity, documentation freshness\\
+\end{tabularx}
+\end{center}
+
+\subsection{Measures to Reject}
+
+Lines of code, tokens consumed, prompts sent, sessions started, licenses assigned, and raw pull-request count are activity measures. They can help operate the platform but should not be reported as delivery value. A team can generate more code while becoming slower, riskier, and harder to maintain.
+
+\subsection{The Productivity Equation}
+
+The useful unit is accepted work after review and correction:
+
+\begin{center}
+\textbf{Net capacity gain = human effort avoided $-$ supervision $-$ review $-$ correction $-$ operating overhead}
+\end{center}
+
+If review and correction exceed the effort of doing the task directly, the task or agent is a poor fit. The response may be better context, stronger tests, smaller task boundaries, a different model, or no delegation.
+
+\section{30/90/180/365-Day Implementation Path}
+
+\subsection{Days 0--30: Establish the Baseline}
+
+\begin{itemize}
+  \item Name the mission owner and technical owner.
+  \item Select one product team and two or three bounded brownfield workflows.
+  \item Capture baseline cycle time, quality, review effort, and cost.
+  \item Map repositories, data, tools, identities, pipelines, environments, and authorization boundaries.
+  \item Define task suitability rules, human gates, prohibited actions, and stop conditions.
+  \item Build ten to twenty representative evaluation tasks with known outcomes.
+  \item Resolve service authorization and contracting assumptions before connecting real CUI or restricted code.
+\end{itemize}
+
+\textbf{Exit criterion:} The team can state what the agent may do, where it may do it, how success is verified, and who is accountable.
+
+\subsection{Days 31--90: Run a Controlled Pilot}
+
+\begin{itemize}
+  \item Deploy isolated execution with agent-specific branches and no production access.
+  \item Integrate source control, CI, scanning, secrets broker, logging, and cost controls.
+  \item Train the team on task packets, review, escalation, and incident reporting.
+  \item Run the evaluation set, then limited real backlog work.
+  \item Review every output and record acceptance, correction, failure, and effort.
+  \item Hold weekly product, engineering, cyber, and platform reviews.
+  \item Suspend any workflow that crosses authority or produces unexplained security behavior.
+\end{itemize}
+
+\textbf{Exit criterion:} The pilot demonstrates a net capacity gain on at least one workflow without material degradation in quality, security, or review burden.
+
+\subsection{Days 91--180: Operationalize}
+
+\begin{itemize}
+  \item Convert successful task patterns into reusable templates and evaluation suites.
+  \item Integrate the agent registry with identity, access, and configuration management.
+  \item Establish model and agent version regression gates.
+  \item Add continuous-monitoring evidence and incident procedures.
+  \item Expand to a second team only after the first team's control and support load is understood.
+  \item Update contracts, records treatment, training, and authorization artifacts.
+  \item Create dashboards for accepted work, review burden, failures, security, and cost.
+\end{itemize}
+
+\textbf{Exit criterion:} The service can onboard a second team through a repeatable pattern rather than bespoke heroics.
+
+\subsection{Days 181--365: Scale Deliberately}
+
+\begin{itemize}
+  \item Establish the cloud broker or software-factory service as a reusable control plane.
+  \item Offer program-level enclaves, approved integrations, authority profiles, and evidence exports.
+  \item Expand into orchestrated multi-task workflows only where review queues and work in progress remain controlled.
+  \item Recompete or compare agent providers using the government's evaluation set.
+  \item Use outcome and risk evidence to adjust workforce plans, roles, and training.
+  \item Publish internal patterns, failures, and reusable controls across the enterprise.
+  \item Retire workflows that do not produce sustained net benefit.
+\end{itemize}
+
+\textbf{Exit criterion:} Agentic development operates as governed delivery capacity with measurable outcomes, portable evidence, and clear human accountability.
+
+\section{Failure Modes and Anti-Patterns}
+
+\textbf{License-first adoption.} Buying broad access before selecting work, owners, and controls produces demos instead of capability.
+
+\textbf{Chatbot governance.} Acceptable-use training alone is insufficient when an agent can write code, use credentials, and invoke tools.
+
+\textbf{Inherited human access.} Letting an agent act through a developer's account destroys attribution and expands consequence.
+
+\textbf{Prompt-only requirements.} A short natural-language instruction without acceptance criteria, context, or stop conditions invites rework.
+
+\textbf{Review as a rubber stamp.} Large agent-generated diffs can create automation bias and review fatigue. Keep tasks small and evidence strong.
+
+\textbf{Self-verification only.} An agent's claim that tests passed is not proof. Rebuild and test in an independent clean pipeline.
+
+\textbf{Direct production action.} Early pilots should not give agents standing production access or unilateral remediation authority.
+
+\textbf{One benchmark as truth.} Public benchmarks do not represent program code, tools, data, or consequence.
+
+\textbf{Ignoring the review queue.} Parallel agents can create more work than humans can safely inspect. Limit work in progress and budget review capacity.
+
+\textbf{Treating vendor controls as inherited by default.} Validate which controls apply to the exact component and deployment model.
+
+\textbf{Replacing junior development.} If agents remove all entry-level work without replacing the learning path, the organization consumes its future senior workforce.
+
+\textbf{No retirement path.} Agents, integrations, credentials, task templates, and model versions require suspension and retirement procedures.
+
+\section{Desk Reference Checklists and Templates}
+
+\subsection{Pilot Readiness Checklist}
+
+\begin{itemize}
+  \item[\texttt{[ ]}] Mission owner and technical owner are named.
+  \item[\texttt{[ ]}] Initial workflows pass the suitability test.
+  \item[\texttt{[ ]}] Baseline flow, quality, burden, security, and cost measures exist.
+  \item[\texttt{[ ]}] Exact service components and authorization status are verified.
+  \item[\texttt{[ ]}] Data types, repositories, tools, network paths, and records are mapped.
+  \item[\texttt{[ ]}] Agent identity is separate from human identity.
+  \item[\texttt{[ ]}] Repository access is scoped to selected code and agent branches.
+  \item[\texttt{[ ]}] Secrets are brokered and short-lived.
+  \item[\texttt{[ ]}] Outbound network access is constrained.
+  \item[\texttt{[ ]}] Main branches are protected and human review is required.
+  \item[\texttt{[ ]}] Independent builds, tests, scans, SBOM, and provenance run in CI.
+  \item[\texttt{[ ]}] Logs and evidence can be exported to government-controlled storage.
+  \item[\texttt{[ ]}] Stop, suspension, incident, and rollback procedures are tested.
+  \item[\texttt{[ ]}] Representative evaluation tasks and acceptance thresholds exist.
+  \item[\texttt{[ ]}] Users and reviewers are trained and review capacity is budgeted.
+\end{itemize}
+
+\subsection{Task Packet Template}
+
+\begin{verbatim}
+task_id:
+mission_outcome:
+accountable_owner:
+technical_reviewer:
+risk_tier:
+in_scope:
+out_of_scope:
+authoritative_context:
+acceptance_criteria:
+required_tests_and_scans:
+allowed_tools:
+allowed_network_destinations:
+allowed_data:
+prohibited_actions:
+stop_and_escalate_when:
+deliverable:
+proof_required:
+authority_expires:
+\end{verbatim}
+
+\subsection{Authority Profile Example}
+
+\begin{verbatim}
+agent_authority:
+  task_id: ASD-PILOT-017
+  owner: product-team-alpha
+  identity: agent-session-ephemeral
+  repositories:
+    read: [service-a]
+    write_branches: [agent/ASD-PILOT-017]
+    merge: false
+  environments:
+    dev_sandbox: true
+    test: pipeline_only
+    production: false
+  tools: [git, build, unit_test, sast, sbom]
+  network:
+    default: deny
+    allow: [approved-package-mirror, source-control, ci]
+  secrets:
+    standing: false
+    brokered: [source-control-session-token]
+  limits:
+    wall_clock_minutes: 120
+    cost_usd: 40
+  human_gates: [pull_request_review, merge, release]
+  retain: [task, actions, diff, tests, scans, review, disposition]
+\end{verbatim}
+
+\subsection{Pull-Request Review Checklist}
+
+\begin{itemize}
+  \item[\texttt{[ ]}] The change matches the task outcome and stays within scope.
+  \item[\texttt{[ ]}] The design follows architecture and interface constraints.
+  \item[\texttt{[ ]}] The diff is understandable and no unrelated changes are present.
+  \item[\texttt{[ ]}] Tests prove the intended behavior and do not merely increase coverage.
+  \item[\texttt{[ ]}] Clean CI independently rebuilt and verified the result.
+  \item[\texttt{[ ]}] Security, dependency, secrets, license, SBOM, and policy checks passed.
+  \item[\texttt{[ ]}] Failure handling, telemetry, deployment, and rollback are adequate.
+  \item[\texttt{[ ]}] Generated dependencies, external content, and licenses are acceptable.
+  \item[\texttt{[ ]}] The evidence record identifies the agent, task, tools, and authority.
+  \item[\texttt{[ ]}] A human code owner accepts responsibility for the merge.
+\end{itemize}
+
+\subsection{Scale Decision}
+
+Scale a workflow only when all of the following are true:
+
+\begin{itemize}
+  \item accepted work shows sustained net capacity gain;
+  \item review and correction remain within budget;
+  \item defect, rollback, and security rates are not materially worse than baseline;
+  \item authority violations and unexplained actions are absent or acceptably resolved;
+  \item the task pattern, context, evaluation, and evidence are reusable;
+  \item the platform can support another team without bespoke privileged access;
+  \item owners agree on residual risk and support load;
+  \item the authorization and contract permit the expanded scope.
+\end{itemize}
+
+\section{What Good Looks Like}
+
+Good looks like a product owner assigning a small, testable task with explicit boundaries.
+
+Good looks like an agent receiving only the repository, branch, tools, network, and secrets required for that task.
+
+Good looks like the agent returning a pull request, tests, scans, and a concise explanation of uncertainty.
+
+Good looks like a clean pipeline independently proving the build and producing a signed artifact, SBOM, and provenance.
+
+Good looks like an engineer reviewing a focused diff instead of reverse-engineering a thousand-line surprise.
+
+Good looks like an ISSM and authorizing official seeing the same identities, boundaries, actions, and evidence that the platform team sees.
+
+Good looks like a program manager knowing the cost per accepted work unit and the human review burden.
+
+Good looks like a cloud broker providing reusable controls while product teams retain ownership of code and mission outcomes.
+
+Good looks like agents absorbing repetitive engineering work while humans spend more time on users, architecture, integration, risk, and learning.
+
+\section{Conclusion}
+
+Agentic software development is a delivery-system change. Treating it as a developer-tool rollout understates both the opportunity and the risk.
+
+The opportunity is meaningful. Software engineering agents can create additional execution capacity for modernization, sustainment, testing, vulnerability remediation, migration, and backlog reduction. They can let small DoW teams move more work through existing software factories without scaling headcount linearly.
+
+The risk is equally practical. Agents can write insecure code, act with excessive access, overwhelm reviewers, conceal provenance, leak data, and generate more maintenance than value. Those risks are manageable when agents operate through bounded identity, explicit task packets, isolated execution, protected repositories, independent verification, human decision gates, and durable evidence.
+
+The implementation principle is simple: integrate agents into the team and platform that already own delivery. Do not build a parallel software process for AI-generated work. Put the agent inside DevSecOps, zero trust, RMF, configuration management, secure software, and product accountability.
+
+The Sabre Systems, Cognition, and NAVAIR Cloud Broker thread can become a useful defense case if it demonstrates that pattern: a shared control plane, program-scoped execution, forward-deployed integration, human-owned pull requests, and measurable mission outcomes. The value will come from the operating model, not from the presence of a branded agent.
+
+\section{Glossary}
+
+\textbf{Agent control plane.} The services that govern agent identity, authority, tools, sessions, policies, budgets, logs, and lifecycle.
+
+\textbf{Agent-ready task.} Work with clear scope, sufficient context, objective verification, reversibility, and bounded consequence.
+
+\textbf{Brownfield work.} Change to an existing system where code, behavior, tests, and patterns provide context.
+
+\textbf{Context engineering.} The disciplined creation and maintenance of authoritative information an agent needs to perform work correctly.
+
+\textbf{Customer data plane.} Compute and storage deployed in a customer-controlled cloud account or environment while a vendor control plane provides orchestration.
+
+\textbf{Delegated work.} A bounded task assigned to an agent under explicit authority and human accountability.
+
+\textbf{Forward-deployed engineer.} A vendor or integrator engineer embedded with a customer to configure workflows, solve integration problems, train users, and measure adoption.
+
+\textbf{Net capacity gain.} Human effort avoided minus the effort and cost of supervision, review, correction, and platform operation.
+
+\textbf{Software factory.} The people, platforms, tools, pipelines, controls, and practices that continuously produce and operate software.
+
+\section{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{DoDSoftwareModernization}
+U.S. Department of Defense. \emph{DoD Software Modernization Strategy}. 2022. \url{https://media.defense.gov/2022/Feb/03/2002932833/-1/-1/1/DOD-SOFTWARE-MODERNIZATION-STRATEGY.PDF}
+
+\bibitem{DoDDevSecOps}
+U.S. Department of Defense Chief Information Officer. \emph{DoD Enterprise DevSecOps Fundamentals}. 2021. \url{https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOpsFundamentals.PDF}
+
+\bibitem{DoDI500087}
+U.S. Department of Defense. \emph{DoD Instruction 5000.87, Operation of the Software Acquisition Pathway}. 2020, incorporating Change 1, 2022. \url{https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/500087p.PDF}
+
+\bibitem{DoDI851001}
+U.S. Department of Defense. \emph{DoD Instruction 8510.01, Risk Management Framework for DoD Systems}. \url{https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/851001p.pdf}
+
+\bibitem{NISTSSDF}
+National Institute of Standards and Technology. \emph{Secure Software Development Framework (SSDF) Version 1.1, SP 800-218}. 2022. \url{https://csrc.nist.gov/pubs/sp/800/218/final}
+
+\bibitem{NISTAIRMF}
+National Institute of Standards and Technology. \emph{Artificial Intelligence Risk Management Framework (AI RMF 1.0)}. 2023. \url{https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf}
+
+\bibitem{NISTGAIProfile}
+National Institute of Standards and Technology. \emph{Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile}. 2024. \url{https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf}
+
+\bibitem{DoDZeroTrust}
+U.S. Department of Defense Chief Information Officer. \emph{DoD Zero Trust Strategy}. 2022. \url{https://dodcio.defense.gov/Portals/0/Documents/Library/DoD-ZTStrategy.pdf}
+
+\bibitem{CISASecureByDesign}
+Cybersecurity and Infrastructure Security Agency. \emph{Secure by Design}. \url{https://www.cisa.gov/securebydesign}
+
+\bibitem{CognitionGovernment}
+Cognition. \emph{Introducing Cognition for Government}. February 25, 2026. \url{https://cognition.com/blog/cognition-for-government}
+
+\bibitem{CognitionFedRAMP}
+Cognition. \emph{Devin is Now FedRAMP High In-Process, Unlocking Autonomous AI Engineering for Federal Agencies}. July 13, 2026. \url{https://cognition.com/blog/devin-fedramp-high-in-process}
+
+\bibitem{DevinPerformanceReview}
+Cognition. \emph{Devin's 2025 Performance Review: Learnings From 18 Months of Agents at Work}. 2026. \url{https://cognition.com/blog/devin-annual-performance-review-2025}
+
+\bibitem{DevinEnterpriseSecurity}
+Cognition. \emph{Enterprise Security and Trust}. Devin Documentation. Accessed November 4, 2026. \url{https://docs.devin.ai/enterprise/security-access/security/enterprise-security.md}
+
+\bibitem{CognitionSecurity}
+Cognition. \emph{Security Exhibit}. Accessed November 4, 2026. \url{https://cognition.com/legal/security}
+
+\bibitem{DORA}
+Google Cloud. \emph{DORA: Accelerate State of DevOps Research}. \url{https://dora.dev/}
+
+\end{thebibliography}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\end{document}
