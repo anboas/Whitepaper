@@ -11,8 +11,10 @@
 \newcommand{\AuthorName}{Adam Boas}
 \newcommand{\AuthorRole}{Cloud Solutions Architect (defense modernization; agentic governance)}
 \newcommand{\PaperDate}{November 2026}
+\renewcommand{\PaperDateLabel}{Drafted}
 \renewcommand{\ShortTitle}{Agentic Software Development}
-\renewcommand{\DocVersion}{v0.1 draft}
+\renewcommand{\DocVersion}{v0.3 draft}
+\renewcommand{\PaperFooterLeft}{Agentic Software Development v0.3 draft}
 \renewcommand{\PaperDistribution}{Draft -- Not for Publication}
 
 \begin{document}
@@ -25,13 +27,15 @@
 \begin{execsummary}
 Agentic software development changes the unit of delivery. A software team no longer produces only through human attention and manual execution. It can delegate bounded work to software engineering agents that inspect code, plan changes, edit files, run tests, open pull requests, analyze failures, and prepare evidence. The agent adds execution capacity. The human team retains intent, architecture, judgment, accountability, and release authority.
 
-This reference design gives Department of War teams an operating model for that shift. It is deliberately centered on teams and roles, not product demos. It defines what changes for program leaders, product managers, architects, engineers, platform teams, testers, cyber personnel, authorizing officials, contracting officers, and operators. It identifies work that is suitable for agents, establishes a controlled delivery architecture, and places agent activity inside the same repositories, pipelines, identity boundaries, security controls, and evidence systems used by the rest of the software factory.
+This proposed reference design and adoption guide gives Department of War teams an operating model for that shift. It is deliberately centered on teams and roles, not product demos. It defines what changes for program leaders, product managers, architects, engineers, platform teams, testers, cyber personnel, authorizing officials, contracting officers, and operators. It identifies work that is suitable for agents, establishes a controlled delivery architecture, and places agent activity inside the same repositories, pipelines, identity boundaries, security controls, and evidence systems used by the rest of the software factory.
 
 The recommended model is supervised delegation through pull requests. Agents receive explicit task packets, isolated execution environments, least-privilege access, deterministic verification, and bounded authority. They do not receive production credentials, merge authority, or permission to waive controls. Humans approve intent, architecture, risk acceptance, and release. Pipelines enforce tests, policy, provenance, security scanning, and deployment gates.
 
 Implementation should begin with brownfield work that is clear, reversible, and objectively verifiable: test generation, dependency upgrades, vulnerability remediation, documentation, small defects, migration patterns, and backlog hygiene. Teams should measure accepted outcomes, review burden, escaped defects, cycle time, and mission value, not generated code volume.
 
 The near-term opportunity is credible. Cognition publicly reports government use of its software engineering platform, AWS GovCloud availability for Devin, and a FedRAMP High In-Process status for the full platform. A practitioner brief further identifies a Sabre Systems and Cognition effort to implement Devin at the NAVAIR Cloud Broker. That effort is used here as an emerging case thread, with customer-specific scope and results reserved for confirmation before any public release.
+
+This document is not yet a validated DoW reference design. It defines a proposal, minimum conformance profile, and pilot-validation method. Advancement should depend on demonstrated interconnects, controlled pilot results, documented lessons learned, and the appropriate enterprise review and approval path.
 \end{execsummary}
 
 \section{How to Use This Reference Design}
@@ -52,6 +56,96 @@ The design applies to government personnel, military personnel, support contract
 \begin{calloutquote}
 The agent may perform engineering work. The team still owns the software.
 \end{calloutquote}
+
+\section{Document Status, Purpose, and Scope}
+
+\subsection{Status and Maturity}
+
+This document is a \textbf{proposed reference design and adoption guide}. It has not been approved as Department-wide policy, designated as an enterprise standard, or validated through a completed government pilot. Its status is intentionally narrower than an approved DoW reference design.
+
+The DoD CIO pathway describes reference-design maturity as a progression from a community proposal through differentiation, defined interconnects, pilot implementation, lessons learned, and approval [16]. This draft establishes the proposal, differentiators, interconnect catalog, conformance criteria, and validation plan. The following evidence remains necessary before the document should claim validated-reference-design status:
+
+\begin{itemize}
+  \item one or more representative pilots using the defined interconnects and authority model;
+  \item measured outcomes against a pre-pilot baseline;
+  \item documented failures, exceptions, and lessons learned;
+  \item confirmation that required controls and evidence are practical across more than one product team;
+  \item review by the appropriate architecture, cyber, software-acquisition, and mission authorities.
+\end{itemize}
+
+\subsection{Purpose and Audience}
+
+The purpose is to give DoW delivery teams a common, vendor-neutral design for introducing software engineering agents into governed software delivery. The primary audience is program and mission leadership, product management, engineering, platform and DevSecOps teams, test, cybersecurity, authorization, configuration management, acquisition, and operations personnel.
+
+The document supports four uses: planning a controlled pilot; designing an agent-enabled delivery service; evaluating a vendor or integrator proposal; and assessing whether an implementation conforms to the minimum operating and technical model.
+
+\subsection{Scope}
+
+This design covers agents that inspect, modify, test, document, or analyze software and related delivery artifacts. It addresses team responsibilities, task selection, identity, execution, repositories, CI/CD, verification, evidence, authorization, acquisition, metrics, and adoption. It applies to custom software, platform engineering, sustainment, modernization, cyber remediation, and digital engineering workflows operating through a governed software factory or cloud broker.
+
+\subsection{Non-Scope}
+
+This design does not authorize:
+
+\begin{itemize}
+  \item operational mission decisions, targeting, weapon functions, or autonomous command decisions;
+  \item unilateral production changes, risk acceptance, branch merge, or release approval by an agent;
+  \item use of data, models, tools, services, or network paths outside an approved authorization boundary;
+  \item replacement of program-specific safety, airworthiness, cybersecurity, records, export-control, or configuration-management obligations;
+  \item claims that a particular vendor product is approved for every program, impact level, or deployment pattern.
+\end{itemize}
+
+\section{Strategic Alignment and Design Basis}
+
+\subsection{Normative Language}
+
+This document uses three conformance terms:
+
+\begin{itemize}
+  \item \textbf{REQUIRED} identifies a capability or control that must be present for an implementation to claim conformance.
+  \item \textbf{PREFERRED} identifies the recommended approach; an implementation may vary when it documents an equivalent outcome and rationale.
+  \item \textbf{OPTIONAL} identifies a useful capability that is not necessary for minimum conformance.
+\end{itemize}
+
+These terms define conformance to this proposed design. They do not create policy, supersede an authorizing official, or replace requirements imposed by law, regulation, contract, or an approved system authorization.
+
+\subsection{Alignment With Existing DoW Designs and Standards}
+
+This design is intended to fit inside, not compete with, the DoW software and cybersecurity architecture. It aligns to the following sources:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.29\textwidth}X}
+\textbf{Source} & \textbf{Application in This Design}\\\hline
+DoD Software Modernization Strategy [1] & Treats agentic capacity as part of resilient software delivery, enterprise cloud, and workforce modernization rather than as an isolated tool rollout.\\
+DoD Enterprise DevSecOps Fundamentals [2] and reference designs [17] & Places agent work inside the software factory, protected source control, automated pipelines, security checks, artifact management, and continuous feedback.\\
+Software Acquisition Pathway [3] & Preserves program accountability, iterative delivery, user feedback, metrics, acquisition strategy, and product support.\\
+Risk Management Framework [4] & Requires the full agent capability, integrations, data flows, identities, support paths, and evidence to be represented in the authorization boundary.\\
+NIST SSDF [5] & Applies secure-development practices to agent-produced software and to the agent integration itself.\\
+AI RMF and Generative AI Profile [6, 7] & Adds explicit governance, measurement, monitoring, human oversight, and treatment of model-specific failure modes.\\
+DoD Zero Trust Strategy and Reference Architecture [8, 19] & Uses explicit identity, least privilege, resource-level policy, continuous verification, segmentation, telemetry, and assume-breach design.\\
+DoD Enterprise ICAM Reference Design [18] & Separates human and workload identities; uses federation, short-lived credentials, attribute-aware authorization, and lifecycle controls.\\
+\end{tabularx}
+\end{center}
+
+When a conflict exists, the controlling law, policy, authorization decision, contract, or program-specific requirement takes precedence.
+
+\subsection{Assumptions and Constraints}
+
+The design assumes that a program has accountable human owners, version-controlled source, a repeatable build and test path, protected production branches, a mechanism for independent verification, and authority to operate the selected tools and environments. Where those foundations do not exist, the pilot should first improve the delivery system.
+
+The design is constrained by the actual authorization boundary, data classification and handling rules, export controls, software licenses, network topology, available test coverage, records obligations, vendor service topology, and human review capacity. Agent capability does not remove those constraints. It may expose them faster.
+
+\subsection{Design Principles}
+
+\begin{enumerate}
+  \item \textbf{Human accountability is invariant.} Agents execute work; named people retain decisions and consequences.
+  \item \textbf{Authority is task-scoped.} Identity, repositories, tools, data, network, time, and cost are bounded for each task or approved recurring workflow.
+  \item \textbf{Verification is independent.} The same agent session that creates a change is not the sole source of proof that the change is correct.
+  \item \textbf{Evidence is a product of the workflow.} Task, authority, actions, tests, approvals, artifacts, and outcomes are retained by design.
+  \item \textbf{Consequence governs autonomy.} Higher-consequence work receives smaller boundaries, stronger controls, and more human judgment.
+  \item \textbf{The government preserves portability.} Task formats, authority profiles, evaluations, logs, and outcome history should not depend on one provider.
+  \item \textbf{Scale follows demonstrated value.} New teams, tools, data classes, and authority are added only after evidence supports the expansion.
+\end{enumerate}
 
 \section{Operating Thesis and Definitions}
 
@@ -303,6 +397,79 @@ The default posture for an initial DoW deployment should be:
   \item retained task, action, evidence, review, and disposition records.
 \end{itemize}
 
+\subsection{Required Interconnects}
+
+An implementation may use different products and protocols, but it should implement the following logical interconnects. Each interconnect must have an identified owner, authentication method, authorization rule, data classification, audit source, failure behavior, and retention requirement.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.12\textwidth}p{0.25\textwidth}X}
+\textbf{ID} & \textbf{Interconnect} & \textbf{Required Exchange and Control}\\\hline
+I-01 & Backlog to orchestration & Approved task packet, priority, risk tier, accountable owner, acceptance criteria, and stop conditions.\\
+I-02 & Orchestration to control plane & Agent assignment, model and tool policy, authority profile, budget, expiration, and correlation identifier.\\
+I-03 & Control plane to ICAM & Distinct workload and session identity, authorization decision, short-lived credential, revocation, and attribution.\\
+I-04 & Control plane to execution & Hardened workspace, approved image, tool allowlist, network policy, resource limits, session telemetry, and disposal instruction.\\
+I-05 & Execution to source control & Scoped checkout, agent-specific branch or fork, commit provenance, pull request, and no direct protected-branch write.\\
+I-06 & Execution to dependencies & Approved package and artifact sources, integrity metadata, license policy, and deny-by-default external access.\\
+I-07 & Source control to CI/CD & Immutable revision, clean build, required tests and scans, policy results, SBOM, provenance, and signed artifact.\\
+I-08 & CI/CD to review and release & Verification result, exception state, code-owner approval, release authority, deployment target, and rollback plan.\\
+I-09 & All planes to evidence & Correlated task, identity, action, access, tool, build, test, scan, approval, artifact, release, cost, and incident records.\\
+I-10 & Operations to backlog and governance & Runtime behavior, defects, incidents, rollback, user effect, cost, and lessons that change task patterns or authority.\\
+\end{tabularx}
+\end{center}
+
+The conformance target is the behavior and evidence at each interconnect, not a specific API or product. A direct integration, event bus, service broker, or approved manual gate may implement an interconnect if it preserves the required identity, policy, evidence, and failure semantics.
+
+\section{Conformance, Deployment Patterns, and Tailoring}
+
+\subsection{Minimum Conformance Profile}
+
+An implementation conforms to this proposed design only when every REQUIRED item is implemented, evidenced, and mapped to an accountable owner. A partial implementation may be called an evaluation or pilot, but it should not be represented as conformant.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.12\textwidth}p{0.16\textwidth}X}
+\textbf{ID} & \textbf{Level} & \textbf{Capability or Control}\\\hline
+C-01 & REQUIRED & Named mission or product owner and technical owner for the deployed capability.\\
+C-02 & REQUIRED & Version-controlled task packet with scope, acceptance criteria, prohibited actions, proof, owner, and expiration.\\
+C-03 & REQUIRED & Distinct agent or workload identity; no unlogged inheritance of a developer's personal session or standing credentials.\\
+C-04 & REQUIRED & Task-scoped repository, tool, data, network, time, and cost authority with automatic expiration or revocation.\\
+C-05 & REQUIRED & Isolated execution appropriate to the task consequence and approved system boundary.\\
+C-06 & REQUIRED & Agent writes only to a designated branch or fork and cannot merge production-bound code.\\
+C-07 & REQUIRED & Independent clean build, test, security, dependency, secrets, policy, SBOM, and provenance checks appropriate to the software.\\
+C-08 & REQUIRED & Human decision gates for requirement acceptance, consequential architecture change, security exception, merge, release, risk acceptance, and authority expansion.\\
+C-09 & REQUIRED & Correlated, exportable evidence covering task, identity, authority, actions, changes, verification, review, artifact, release, and disposition.\\
+C-10 & REQUIRED & Tested suspension, incident, credential revocation, rollback, and retirement procedures.\\
+C-11 & REQUIRED & Baseline and outcome measures for accepted work, human burden, quality, security, reliability, cost, and mission value.\\
+C-12 & REQUIRED & Authorization and contract scope verified for the exact service components, deployment topology, data, integrations, and support access.\\
+C-13 & PREFERRED & Machine-readable authority profiles, architecture rules, policy-as-code, and reusable task templates.\\
+C-14 & PREFERRED & Customer-controlled execution or data plane, private connectivity, approved mirrors, and immutable evidence storage.\\
+C-15 & PREFERRED & Regression evaluations and approval gates for model, agent, tool, image, prompt-template, and policy changes.\\
+C-16 & OPTIONAL & Multi-agent orchestration, automated backlog assignment, or recurring operation for workflows already proven safe and beneficial.\\
+\end{tabularx}
+\end{center}
+
+\subsection{Deployment Patterns}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.22\textwidth}X X}
+\textbf{Pattern} & \textbf{Appropriate Use} & \textbf{Additional Concern}\\\hline
+Developer-supervised local or desktop agent & Low-consequence assistance and bounded delegation inside an approved developer environment & Personal-session inheritance, local data retention, device posture, and incomplete centralized logs\\
+Vendor-hosted agent service & Rapid pilot where the service, data, region, integrations, and authorization are explicitly approved & External control plane, support access, subprocessors, model routing, egress, retention, and evidence export\\
+Customer-controlled execution plane & CUI, sensitive repositories, stronger network control, and program-specific tooling & Shared-responsibility boundaries, image hardening, patching, telemetry, and vendor control-plane dependency\\
+Government-hosted or on-premises agent & Disconnected, classified, special-access, or sovereignty-driven environments & Model lifecycle, hardware capacity, updates, evaluation, support, and supply-chain management\\
+Brokered shared service with program enclaves & Enterprise reuse of approved controls while product teams retain repository and release authority & Tenant isolation, inheritance boundaries, chargeback, program-specific authorization, and shared-service incident handling\\
+\end{tabularx}
+\end{center}
+
+\subsection{Permitted Tailoring}
+
+Programs may tailor products, models, hosting, protocols, toolchains, implementation sequence, retention periods, and review depth according to mission, consequence, and authorization. They may add stronger controls or narrower authority at any time.
+
+Programs may not tailor away the accountable owners, task boundaries, distinct identity and attribution, independent verification, protected production path, human consequential-decision gates, reconstructable evidence, incident and rollback capability, or outcome measurement. Any deviation from a REQUIRED item makes the implementation nonconformant until the requirement is satisfied or this design is formally revised.
+
+\subsection{Conformance Statement}
+
+A program claiming conformance should maintain a short, reviewable statement that lists the deployment pattern, covered teams and environments, implemented C-01 through C-16 controls, I-01 through I-10 interconnects, evidence locations, approved deviations, responsible authorities, assessment date, and next review date. Conformance applies to the stated boundary; it is not inherited automatically by every tenant, repository, model, or integration.
+
 \section{Delivery Lifecycle and Control Gates}
 
 \subsection{Nine-Step Delivery Loop}
@@ -327,6 +494,20 @@ The default posture for an initial DoW deployment should be:
   {\small\textbf{Figure 3.} Delegated work proceeds through explicit task, merge, and release gates, followed by a measured feedback loop.}
 \end{center}
 \end{landscape}
+
+\subsection{Lifecycle Inputs, Outputs, Dependencies, and Evidence}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.18\textwidth}X X}
+\textbf{Stage} & \textbf{Inputs and Dependencies} & \textbf{Outputs and Retained Evidence}\\\hline
+Frame and classify & Mission outcome, backlog item, consequence, data, boundary, architecture, owner & Approved task class, risk tier, suitability decision, reviewer and gate assignment\\
+Package and authorize & Task packet, authoritative context, acceptance checks, identity and policy services & Versioned task packet, authority profile, identity, workspace, access decisions, budget and expiration\\
+Execute & Approved code, tools, model, dependencies, network destinations, secrets broker & Action and tool log, plan, changed branch, local test results, denied actions, uncertainty and escalation record\\
+Verify & Immutable revision, clean environment, test suites, scanners, policies, artifact service & Reproducible build, test and scan results, SBOM, provenance, signed artifact, exception record\\
+Review and release & Pull request, evidence package, code owners, release authority, deployment and rollback plan & Reviewer disposition, approvals, accepted artifact, release record, deployment telemetry, rollback readiness\\
+Operate and learn & Runtime telemetry, user feedback, incidents, cost, delivery and quality measures & Outcome record, defect and incident linkage, lessons learned, updated task patterns, evaluation cases and authority policy\\
+\end{tabularx}
+\end{center}
 
 \subsection{Minimum Human Decision Gates}
 
@@ -581,6 +762,48 @@ If review and correction exceed the effort of doing the task directly, the task 
 
 \textbf{Exit criterion:} Agentic development operates as governed delivery capacity with measurable outcomes, portable evidence, and clear human accountability.
 
+\section{Pilot Validation and Lessons Learned}
+
+\subsection{Validation Objective}
+
+The pilot should determine whether a specific agent-enabled workflow produces accepted mission or delivery outcomes with a measurable net capacity gain and without unacceptable degradation in quality, security, reliability, or human review burden. It should test the reference design, not merely the agent's ability to complete a demonstration.
+
+\subsection{Minimum Pilot Design}
+
+Each pilot should include:
+
+\begin{itemize}
+  \item a named mission or product owner and technical owner;
+  \item a defined system, team, repository, workflow, data, and authorization boundary;
+  \item a pre-pilot baseline for cycle time, human effort, quality, security, reliability, and cost;
+  \item ten to twenty representative evaluation tasks with known or reviewable outcomes;
+  \item at least one real brownfield workflow performed under the same controls;
+  \item a comparison against the team's existing method or another credible baseline;
+  \item complete evidence for C-01 through C-12 and each used interconnect;
+  \item documented failures, rejected outputs, authority denials, incidents, and operator interventions;
+  \item a defined stop condition and independent scale decision.
+\end{itemize}
+
+\subsection{Lessons-Learned Record}
+
+The lessons-learned record should separate product performance from delivery-system performance. It should identify which tasks succeeded, failed, or required substantial correction; which context and tests were missing; where reviewers became overloaded; which controls blocked or detected unsafe behavior; which interconnects were brittle; what the total cost was; and which changes are required before reuse.
+
+Each lesson should result in one or more controlled changes to a task template, evaluation case, authority profile, architecture rule, pipeline gate, training artifact, vendor requirement, or decision to exclude the workflow. Anecdotes without corresponding evidence or a design change should not support scale.
+
+\subsection{Maturity Decisions}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}X X}
+\textbf{Decision} & \textbf{Minimum Evidence} & \textbf{Permitted Next Step}\\\hline
+Continue evaluation & Controls operate, failures are understood, but net benefit or repeatability is not yet established & Refine tasks, context, evaluations, or controls inside the existing boundary\\
+Operationalize workflow & Sustained net benefit, acceptable quality and security, stable review burden, and no unresolved authority failures & Make the workflow repeatable for the same team and boundary\\
+Expand to another team & Repeatable onboarding, portable evidence, support capacity, authorization coverage, and reusable controls & Add one team or enclave with an explicit conformance assessment\\
+Expand authority & Strong verification, low consequence, stable performance, tested rollback, and approved residual risk & Automate a narrowly defined action while retaining consequential human gates\\
+Retire or suspend & No net benefit, unacceptable risk, repeated control failure, vendor or authorization change, or loss of evidence & Revoke access, preserve records, remove integrations, and return work to the approved process\\
+Advance the design & Multiple representative implementations support the interconnects, conformance profile, and documented lessons & Submit the design for the appropriate enterprise review and approval path\\
+\end{tabularx}
+\end{center}
+
 \section{Failure Modes and Anti-Patterns}
 
 \textbf{License-first adoption.} Buying broad access before selecting work, owners, and controls produces demos instead of capability.
@@ -743,6 +966,30 @@ The implementation principle is simple: integrate agents into the team and platf
 
 The Sabre Systems, Cognition, and NAVAIR Cloud Broker thread can become a useful defense case if it demonstrates that pattern: a shared control plane, program-scoped execution, forward-deployed integration, human-owned pull requests, and measurable mission outcomes. The value will come from the operating model, not from the presence of a branded agent.
 
+\section{Document Control and Change History}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.25\textwidth}X}
+\textbf{Document owner} & Adam Boas\\
+\textbf{Current version} & v0.3 draft\\
+\textbf{Status} & Proposed reference design and adoption guide; internal draft; not approved policy; not for publication\\
+\textbf{Draft date} & November 2026\\
+\textbf{Next review} & November 2027, or earlier after a material change to governing guidance, agent capability, deployment topology, authorization status, or pilot evidence\\
+\textbf{Freshness rule} & Do not rely on this draft after November 2027 without revalidating references, authorization assumptions, conformance criteria, vendor statements, and implementation evidence\\
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.18\textwidth}X}
+\textbf{Version} & \textbf{Date} & \textbf{Material Change}\\\hline
+v0.1 & November 2026 & Initial team-centered operating model, architecture, controls, adoption path, and provisional NAVAIR field thread.\\
+v0.2 & November 2026 & Added operational diagrams for team decision rights, delivery architecture, delegated-work lifecycle, and the NAVAIR Cloud Broker hypothesis.\\
+v0.3 & November 2026 & Added CIO-library alignment, explicit maturity status, assumptions, design principles, interconnect catalog, conformance profile, deployment patterns, tailoring rules, lifecycle evidence, pilot validation, lessons learned, and document freshness controls.\\
+\end{tabularx}
+\end{center}
+
+The one-year review interval follows the CIO library's emphasis on explicit version control, change tracking, and periodic currency review [20]. A review does not imply approval; it confirms whether the draft remains technically and procedurally current.
+
 \section{Glossary}
 
 \textbf{Agent control plane.} The services that govern agent identity, authority, tools, sessions, policies, budgets, logs, and lifecycle.
@@ -753,9 +1000,13 @@ The Sabre Systems, Cognition, and NAVAIR Cloud Broker thread can become a useful
 
 \textbf{Context engineering.} The disciplined creation and maintenance of authoritative information an agent needs to perform work correctly.
 
+\textbf{Conformance profile.} The required, preferred, and optional capabilities used to assess whether an implementation follows this reference design within a stated boundary.
+
 \textbf{Customer data plane.} Compute and storage deployed in a customer-controlled cloud account or environment while a vendor control plane provides orchestration.
 
 \textbf{Delegated work.} A bounded task assigned to an agent under explicit authority and human accountability.
+
+\textbf{Interconnect.} A logical exchange between architecture components with defined identity, policy, data, evidence, ownership, and failure behavior.
 
 \textbf{Forward-deployed engineer.} A vendor or integrator engineer embedded with a customer to configure workflows, solve integration problems, train users, and measure adoption.
 
@@ -765,6 +1016,7 @@ The Sabre Systems, Cognition, and NAVAIR Cloud Broker thread can become a useful
 
 \section{References}
 
+{\small
 \begin{thebibliography}{99}
 
 \bibitem{DoDSoftwareModernization}
@@ -812,7 +1064,23 @@ Cognition. \emph{Security Exhibit}. Accessed November 4, 2026. \url{https://cogn
 \bibitem{DORA}
 Google Cloud. \emph{DORA: Accelerate State of DevOps Research}. \url{https://dora.dev/}
 
+\bibitem{DoDPathwayReferenceDesign}
+U.S. Department of Defense Chief Information Officer. \emph{DoD Enterprise DevSecOps: Pathway to a Reference Design}. 2021. \url{https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps-Pathway%20to%20a%20Reference%20Design_DoD-CIO_20211018.pdf}
+
+\bibitem{DoDKubernetesReferenceDesign}
+U.S. Department of Defense Chief Information Officer. \emph{DoD Enterprise DevSecOps Reference Design: CNCF Kubernetes}. 2021. \url{https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Reference%20Design%20-%20CNCF%20Kubernetes%20w-DD1910_cleared_20211022.pdf}
+
+\bibitem{DoDICAMReferenceDesign}
+U.S. Department of Defense Chief Information Officer. \emph{DoD Enterprise Identity, Credential, and Access Management Reference Design}. \url{https://dowcio.war.gov/Portals/0/Documents/Cyber/DoD_Enterprise_ICAM_Reference_Design.pdf}
+
+\bibitem{DoDZeroTrustReferenceArchitecture}
+U.S. Department of Defense Chief Information Officer. \emph{DoD Zero Trust Reference Architecture, Version 2.0}. 2022. \url{https://dodcio.defense.gov/Portals/0/Documents/Library/%28U%29ZT_RA_v2.0%28U%29_Sep22.pdf}
+
+\bibitem{DoDDevSecOpsChangeLog}
+U.S. Department of Defense Chief Information Officer. \emph{DoD Enterprise DevSecOps Change Log}. \url{https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Change%20Log_DoD-CIO.pdf}
+
 \end{thebibliography}
+}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 

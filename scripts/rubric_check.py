@@ -49,6 +49,10 @@ def strip_latex(text: str) -> str:
         text = re.sub(rf"\\begin\{{{env}\}}[\s\S]*?\\end\{{{env}\}}", " ", text)
         text = re.sub(rf"\\begin\{{{env}\}}\{{[^}}]*\}}[\s\S]*?\\end\{{{env}\}}", " ", text)
     text = re.sub(r"\\(begin|end)\{[^}]+\}", " ", text)
+    # Preserve list-item boundaries as sentence boundaries. Removing \item outright
+    # joins an entire checklist into one artificial sentence and distorts both the
+    # sentence-length and readability checks.
+    text = re.sub(r"\\item(?:\[[^\]]*\])?", ". ", text)
     # remove common commands and their optional args/braces
     text = re.sub(r"\\[a-zA-Z@]+\*?(\[[^\]]*\])?(\{[^}]*\})?", " ", text)
     text = re.sub(r"\{[^{}]*\}", " ", text)

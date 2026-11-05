@@ -58,8 +58,10 @@
 \providecommand{\PaperDistribution}{Public}
 \providecommand{\PaperDisclaimer}{Views are the author's and do not represent official policy.}
 \providecommand{\PaperPublishDate}{\PaperDate}
+\providecommand{\PaperDateLabel}{Published}
+\providecommand{\PaperFooterLeft}{\ShortTitle\ \DocVersion\ | \PaperDate}
 
-\fancyfoot[L]{\small\textcolor{BrandGray}{\ShortTitle\ \DocVersion\ | \PaperDate}}
+\fancyfoot[L]{\small\textcolor{BrandGray}{\PaperFooterLeft}}
 \fancyfoot[C]{\small\textcolor{BrandGray}{\thepage}}
 \fancyfoot[R]{}
 
@@ -74,7 +76,7 @@
   \vspace{0.25in}%
   \noindent\textcolor{RuleGray}{\rule{\textwidth}{0.8pt}}\par%
   \vspace{0.2in}%
-  {\normalsize\textbf{\AuthorName}\par\textcolor{BrandGray}{\AuthorRole}\par\vspace{6pt}\textcolor{BrandGray}{Published \PaperDate}\par}%
+  {\normalsize\textbf{\AuthorName}\par\textcolor{BrandGray}{\AuthorRole}\par\vspace{6pt}\textcolor{BrandGray}{\PaperDateLabel\ \PaperDate}\par}%
   \vfill%
   \noindent\textcolor{BrandGray}{\small\textbf{Distribution:} \PaperDistribution.\quad\textbf{Disclaimer:} \PaperDisclaimer}%
   \newpage%
