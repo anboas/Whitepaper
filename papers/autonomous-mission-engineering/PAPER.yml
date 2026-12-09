@@ -1,0 +1,15 @@
+paper:
+  id: autonomous-mission-engineering
+  title: "Autonomous Mission Engineering"
+  subtitle: "Turning Intent and Feedback Into Capability"
+  date: "December 8, 2026"
+  series_tag: "Proposed Architecture Series"
+  status: published
+
+author:
+  name: "Adam Boas"
+  role: ""
+
+distribution:
+  channel: "Public"
+  disclaimer: "Author's proposed architecture and implementation agenda. DoWI 8430.01 and Executive Order 14434 are authoritative within their scope; ACP-RA, CAF-RA, Authority to Iterate, and the Software Release Evidence Profile are independent proposals."
