@@ -35,7 +35,19 @@ def parse_frontmatter(md_text: str) -> tuple[dict, str]:
 
 def render_frontmatter(meta: dict) -> str:
     lines: list[str] = ["---"]
-    ordered_keys = ["title", "date", "summary", "status", "type", "pdfPath", "audioPath", "tags"]
+    ordered_keys = [
+        "title",
+        "date",
+        "summary",
+        "status",
+        "type",
+        "pdfPath",
+        "podcastPath",
+        "podcastDurationSeconds",
+        "narrationPath",
+        "narrationDurationSeconds",
+        "tags",
+    ]
 
     for k in ordered_keys:
         if k not in meta:
@@ -48,6 +60,8 @@ def render_frontmatter(meta: dict) -> str:
                 lines.append(f"  - {t}")
         elif k == "date":
             lines.append(f"date: {v}")
+        elif k.endswith("DurationSeconds"):
+            lines.append(f"{k}: {v}")
         else:
             # force quoted strings for stable rendering
             s = str(v).replace('"', '\\"')
@@ -67,9 +81,17 @@ def expected_from_memo_yml(data: dict) -> dict:
         "pdfPath": data.get("pdfPath", ""),
         "tags": data.get("tags", []) or [],
     }
-    audio_path = str(data.get("audioPath", "") or "").strip()
-    if audio_path:
-        out["audioPath"] = audio_path
+    podcast_path = str(data.get("podcastPath", data.get("audioPath", "")) or "").strip()
+    if podcast_path:
+        out["podcastPath"] = podcast_path
+    if data.get("podcastDurationSeconds") is not None:
+        out["podcastDurationSeconds"] = data["podcastDurationSeconds"]
+
+    narration_path = str(data.get("narrationPath", "") or "").strip()
+    if narration_path:
+        out["narrationPath"] = narration_path
+    if data.get("narrationDurationSeconds") is not None:
+        out["narrationDurationSeconds"] = data["narrationDurationSeconds"]
     return out
 
 
