@@ -23,6 +23,7 @@
       .small { font-size: 18px; font-weight: 500; fill: #9fb1c3; }
       .route { font-size: 22px; font-weight: 700; fill: #f6f9fc; }
       .number { font-size: 17px; font-weight: 800; fill: #07111f; }
+      .flow-chip { font-size: 14px; font-weight: 750; letter-spacing: 1.2px; fill: #bdf3e3; }
       .blue-flow { fill: none; stroke: #62b8ee; stroke-width: 3.25; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-blue); }
       .green-flow { fill: none; stroke: #55d5ad; stroke-width: 3.25; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-green); }
       .amber-flow { fill: none; stroke: #f2bd5f; stroke-width: 3.25; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-amber); }
@@ -118,15 +119,13 @@
   <path d="M1045 464H1073" class="blue-flow"/>
   <path d="M1215 524V567" class="blue-flow"/>
   <path d="M1080 634H1052" class="green-flow"/>
-  <path d="M805 634H780Q768 634 768 622V556Q768 544 756 544H650Q638 544 638 532" class="green-flow"/>
+  <path d="M805 614C760 614 770 544 704 544H650V532" class="green-flow"/>
 
-  <!-- Intent, routing, and feedback -->
-  <path d="M500 248V386H650V397" class="blue-flow"/>
-  <text x="484" y="334" class="small" text-anchor="end">assigned intent</text>
-  <path d="M460 637H512V494H523" class="amber-flow"/>
-  <text x="474" y="622" class="small" style="fill:#e6b75c">capability work</text>
-  <path d="M805 666H760Q750 666 750 676V700Q750 710 740 710H496Q486 710 486 700V587Q486 577 476 577H470" class="green-flow"/>
-  <text x="612" y="701" class="small" text-anchor="middle" style="fill:#7fe0c2">operational feedback</text>
+  <!-- Assignment is stated in the institutional band; only actionable routing is drawn. -->
+  <path d="M460 637C505 637 480 500 523 500" class="amber-flow"/>
+  <path d="M805 666C730 666 730 716 640 716H315C304 716 295 707 295 696V677" class="green-flow"/>
+  <rect x="468" y="678" width="176" height="30" rx="15" fill="#123b38" stroke="#3f9d83" stroke-width="1.5"/>
+  <text x="556" y="698" class="flow-chip" text-anchor="middle">OPERATIONAL FEEDBACK</text>
 
   <!-- Control surfaces -->
   <rect x="540" y="730" width="390" height="138" rx="18" fill="#17263a" stroke="#6686a8" stroke-width="2.5"/>
