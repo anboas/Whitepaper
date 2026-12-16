@@ -1,204 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1180" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
   <title id="title">Autonomous Mission Engineering proposed architecture</title>
-  <desc id="desc">Mission intent is assigned through the Agentic Information Enterprise. Inside an Authority to Iterate envelope, Autonomous Mission Engineering interprets objectives, traces impact, compares candidates, implements changes, assembles release evidence, deploys, observes, and adapts. ACP governs actors and actions. CAF evaluates evidence and release support. Operational stimuli are routed to approved response, investigation, or capability change. Changes to the governing objective, permissions, acceptance criteria, or envelope return to accountable decision makers.</desc>
+  <desc id="desc">An accountable mission owner assigns intent through the Agentic Information Enterprise. Inside a bounded Authority to Iterate, operational stimuli are routed to an approved response, investigation, or capability change. Capability changes move through a five-stage loop: interpret intent and trace the baseline, compare responses, implement a bounded change, prove and release, then observe and adapt. The Agent Control Plane governs execution, the Continuous Assurance Fabric establishes whether evidence supports release, and changes to governing conditions return to the accountable owner.</desc>
+
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07111f"/>
-      <stop offset="0.55" stop-color="#0b1628"/>
-      <stop offset="1" stop-color="#08101d"/>
-    </linearGradient>
-    <linearGradient id="institution" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#39245f"/>
-      <stop offset="0.5" stop-color="#553886"/>
-      <stop offset="1" stop-color="#39245f"/>
-    </linearGradient>
-    <linearGradient id="engineering" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#12385c"/>
-      <stop offset="1" stop-color="#0e2744"/>
-    </linearGradient>
-    <linearGradient id="evidence" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#164a43"/>
-      <stop offset="1" stop-color="#0c2f31"/>
-    </linearGradient>
-    <linearGradient id="authority" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5b4318"/>
-      <stop offset="1" stop-color="#33270f"/>
-    </linearGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#02060d" flood-opacity="0.8"/>
-    </filter>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6ec5ff"/>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#62b8ee"/>
     </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#62dfb8"/>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#55d5ad"/>
     </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f2bd5f"/>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#f2bd5f"/>
     </marker>
     <style>
-      .title { font: 700 38px Inter, Arial, sans-serif; fill: #f5f8fc; letter-spacing: .2px; }
-      .subtitle { font: 400 18px Inter, Arial, sans-serif; fill: #93a4bb; }
-      .kicker { font: 700 13px Inter, Arial, sans-serif; fill: #9fb2c9; letter-spacing: 2.2px; }
-      .h2 { font: 700 24px Inter, Arial, sans-serif; fill: #f5f8fc; }
-      .node-title { font: 700 18px Inter, Arial, sans-serif; fill: #f6f9fd; }
-      .node-copy { font: 400 14px Inter, Arial, sans-serif; fill: #b8c6d8; }
-      .small { font: 500 13px Inter, Arial, sans-serif; fill: #b7c5d7; }
-      .tiny { font: 500 12px Inter, Arial, sans-serif; fill: #91a3ba; }
-      .blue-line { fill: none; stroke: #6ec5ff; stroke-width: 3.4; marker-end: url(#arrowBlue); }
-      .green-line { fill: none; stroke: #62dfb8; stroke-width: 3.4; marker-end: url(#arrowGreen); }
-      .amber-line { fill: none; stroke: #f2bd5f; stroke-width: 2.8; marker-end: url(#arrowAmber); }
-      .thin { fill: none; stroke: #40536d; stroke-width: 2; }
+      text { font-family: Inter, Arial, sans-serif; }
+      .page-title { font-size: 44px; font-weight: 750; fill: #f5f8fc; }
+      .page-subtitle { font-size: 22px; font-weight: 450; fill: #a9b9cb; }
+      .kicker { font-size: 16px; font-weight: 750; letter-spacing: 2.2px; fill: #b8c8da; }
+      .band-title { font-size: 28px; font-weight: 750; fill: #f6f8fb; }
+      .card-title { font-size: 25px; font-weight: 750; fill: #f7f9fc; }
+      .copy { font-size: 21px; font-weight: 450; fill: #bdcbd9; }
+      .small { font-size: 18px; font-weight: 500; fill: #9fb1c3; }
+      .route { font-size: 22px; font-weight: 700; fill: #f6f9fc; }
+      .number { font-size: 17px; font-weight: 800; fill: #07111f; }
+      .blue-flow { fill: none; stroke: #62b8ee; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-blue); }
+      .green-flow { fill: none; stroke: #55d5ad; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-green); }
+      .amber-flow { fill: none; stroke: #f2bd5f; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-amber); }
     </style>
   </defs>
 
-  <rect width="1600" height="1180" rx="32" fill="url(#bg)"/>
-  <path d="M0 880 C320 800 480 1010 820 930 C1120 860 1290 760 1600 850 L1600 1180 L0 1180Z" fill="#0b1b2d" opacity="0.65"/>
+  <rect width="1600" height="1000" rx="32" fill="#07111f"/>
+  <rect x="1.5" y="1.5" width="1597" height="997" rx="30.5" fill="none" stroke="#1e3045" stroke-width="3"/>
 
-  <text x="92" y="72" class="title">Autonomous Mission Engineering</text>
-  <text x="92" y="105" class="subtitle">A proposed architecture for turning assigned intent and operational feedback into evidence-supported capability</text>
+  <text x="90" y="68" class="page-title">Autonomous Mission Engineering</text>
+  <text x="90" y="106" class="page-subtitle">A governed loop that turns mission intent and operational feedback into supported capability</text>
+  <text x="1510" y="68" class="kicker" text-anchor="end">PROPOSED ARCHITECTURE</text>
 
-  <!-- Institutional layer -->
-  <g filter="url(#shadow)">
-    <rect x="180" y="140" width="1240" height="108" rx="22" fill="url(#institution)" stroke="#a88be0" stroke-width="2"/>
-  </g>
-  <text x="218" y="174" class="kicker">AGENTIC INFORMATION ENTERPRISE</text>
-  <text x="218" y="207" class="h2">Assign work, retain ownership, accept results, measure net capacity</text>
-  <g transform="translate(1090 164)">
-    <rect width="292" height="58" rx="14" fill="#281845" stroke="#9272c9"/>
-    <text x="20" y="25" class="small">Accountable mission owner</text>
-    <text x="20" y="45" class="tiny">Objective • acceptance • reserved decisions</text>
-  </g>
+  <!-- Institutional ownership -->
+  <rect x="90" y="138" width="1420" height="110" rx="20" fill="#2f214c" stroke="#8d70c7" stroke-width="2.5"/>
+  <text x="130" y="174" class="kicker">AGENTIC INFORMATION ENTERPRISE</text>
+  <text x="130" y="214" class="band-title">Assign work · retain ownership · accept results</text>
+  <rect x="1160" y="156" width="310" height="74" rx="14" fill="#171326" stroke="#8167b5" stroke-width="2"/>
+  <text x="1184" y="186" class="card-title" style="font-size:22px">Mission owner</text>
+  <text x="1184" y="214" class="small">Objective · acceptance · reserved decisions</text>
 
-  <!-- Authority envelope -->
-  <rect x="152" y="282" width="1296" height="770" rx="28" fill="#101b2b" fill-opacity="0.42" stroke="#f2bd5f" stroke-width="3" stroke-dasharray="12 10"/>
-  <g transform="translate(194 265)">
-    <rect width="360" height="38" rx="19" fill="#382b12" stroke="#f2bd5f"/>
-    <text x="20" y="25" class="kicker" fill="#f5cb79">AUTHORITY TO ITERATE</text>
-  </g>
-  <text x="575" y="316" class="tiny">Scope • evidence • reserved decisions • escalation • suspension • expiration</text>
+  <!-- Bounded authority -->
+  <rect x="90" y="292" width="1420" height="638" rx="26" fill="#0b1626" stroke="#f2bd5f" stroke-width="3.5" stroke-dasharray="13 11"/>
+  <rect x="120" y="270" width="330" height="44" rx="22" fill="#30250f" stroke="#f2bd5f" stroke-width="2"/>
+  <text x="145" y="299" class="kicker" style="fill:#f4c86f">AUTHORITY TO ITERATE</text>
+  <rect x="462" y="278" width="705" height="28" fill="#0b1626"/>
+  <text x="474" y="300" class="small">Scope · evidence · reserved decisions · escalation · suspension · expiration</text>
 
-  <!-- ACP rail -->
-  <g filter="url(#shadow)">
-    <rect x="188" y="330" width="222" height="528" rx="24" fill="url(#authority)" stroke="#d8a746" stroke-width="2"/>
-  </g>
-  <text x="218" y="369" class="kicker" fill="#f1c36f">ACP</text>
-  <text x="218" y="401" class="node-title">Govern execution</text>
-  <line x1="218" y1="422" x2="380" y2="422" stroke="#89692f"/>
-  <g class="node-copy">
-    <text x="218" y="462">Actor identity</text>
-    <text x="218" y="510">Delegated permission</text>
-    <text x="218" y="558">Approved tools + data</text>
-    <text x="218" y="606">Action mediation</text>
-    <text x="218" y="654">Execution lineage</text>
-    <text x="218" y="702">Stop + revoke</text>
-  </g>
-  <rect x="214" y="748" width="170" height="76" rx="14" fill="#2c210c" stroke="#b48835"/>
-  <text x="232" y="775" class="small">Prompt describes work.</text>
-  <text x="232" y="798" class="small">It does not grant</text>
-  <text x="232" y="819" class="small">authority.</text>
+  <!-- Stimulus routing -->
+  <rect x="130" y="354" width="330" height="316" rx="22" fill="#101d30" stroke="#536c88" stroke-width="2.5"/>
+  <text x="164" y="394" class="kicker">OPERATIONAL STIMULUS ROUTER</text>
+  <text x="164" y="432" class="band-title">Classify before changing</text>
+  <text x="164" y="462" class="copy">Route each observation to one path.</text>
 
-  <!-- CAF rail -->
-  <g filter="url(#shadow)">
-    <rect x="1190" y="330" width="222" height="528" rx="24" fill="url(#evidence)" stroke="#62dfb8" stroke-width="2"/>
-  </g>
-  <text x="1220" y="369" class="kicker" fill="#82e8ca">CAF</text>
-  <text x="1220" y="401" class="node-title">Establish support</text>
-  <line x1="1220" y1="422" x2="1382" y2="422" stroke="#2c766a"/>
-  <g class="node-copy">
-    <text x="1220" y="462">Evidence envelopes</text>
-    <text x="1220" y="510">Provenance + validity</text>
-    <text x="1220" y="558">Independent checks</text>
-    <text x="1220" y="606">Decision records</text>
-    <text x="1220" y="654">Release posture</text>
-    <text x="1220" y="702">Verified remediation</text>
-  </g>
-  <rect x="1216" y="748" width="170" height="76" rx="14" fill="#0c2b28" stroke="#3c9987"/>
-  <text x="1234" y="775" class="small">Evidence informs.</text>
-  <text x="1234" y="798" class="small">Acceptance remains</text>
-  <text x="1234" y="819" class="small">an authorized act.</text>
+  <rect x="164" y="493" width="262" height="48" rx="12" fill="#143c36" stroke="#55d5ad" stroke-width="2"/>
+  <text x="295" y="525" class="route" text-anchor="middle">Approved response</text>
+  <rect x="164" y="553" width="262" height="48" rx="12" fill="#21364f" stroke="#6686a8" stroke-width="2"/>
+  <text x="295" y="585" class="route" text-anchor="middle">Investigate</text>
+  <rect x="164" y="613" width="262" height="48" rx="12" fill="#4a3712" stroke="#f2bd5f" stroke-width="2"/>
+  <text x="295" y="645" class="route" text-anchor="middle">Capability change</text>
 
-  <!-- Central engineering loop connectors behind nodes -->
-  <path d="M690 370 C770 316 867 315 950 365" class="blue-line"/>
-  <path d="M1060 430 C1104 475 1112 525 1082 568" class="blue-line"/>
-  <path d="M1016 650 C953 700 884 725 810 724" class="blue-line"/>
-  <path d="M694 724 C615 713 556 680 520 627" class="green-line"/>
-  <path d="M490 548 C478 488 500 440 546 404" class="green-line"/>
+  <!-- Engineering loop -->
+  <text x="540" y="346" class="kicker">AUTONOMOUS ENGINEERING LOOP</text>
+  <text x="540" y="376" class="copy">Trace every decision from mission outcome to observed result.</text>
 
-  <!-- Central core -->
-  <g filter="url(#glow)">
-    <circle cx="800" cy="535" r="122" fill="#0d3152" stroke="#79cfff" stroke-width="3"/>
-  </g>
-  <text x="800" y="499" class="kicker" text-anchor="middle" fill="#98dcff">CONTROLLED LINEAGE</text>
-  <text x="800" y="535" class="h2" text-anchor="middle">Mission capability</text>
-  <text x="800" y="565" class="node-copy" text-anchor="middle">baseline + assumptions</text>
-  <text x="800" y="588" class="node-copy" text-anchor="middle">+ retained learning</text>
-
-  <!-- Loop nodes -->
-  <g filter="url(#shadow)">
-    <rect x="520" y="322" width="210" height="96" rx="18" fill="url(#engineering)" stroke="#4ca9e2"/>
-    <rect x="890" y="322" width="230" height="108" rx="18" fill="url(#engineering)" stroke="#4ca9e2"/>
-    <rect x="1000" y="548" width="174" height="116" rx="18" fill="url(#engineering)" stroke="#4ca9e2"/>
-    <rect x="696" y="690" width="230" height="108" rx="18" fill="url(#engineering)" stroke="#4ca9e2"/>
-    <rect x="426" y="548" width="214" height="116" rx="18" fill="url(#evidence)" stroke="#62dfb8"/>
-  </g>
-
-  <text x="548" y="355" class="node-title">1. Interpret intent</text>
-  <text x="548" y="382" class="node-copy">Outcome, constraints,</text>
-  <text x="548" y="404" class="node-copy">acceptance, assumptions</text>
-
-  <text x="918" y="355" class="node-title">2. Trace impact</text>
-  <text x="918" y="382" class="node-copy">Requirements, architecture,</text>
-  <text x="918" y="404" class="node-copy">interfaces, code, models, data, tests</text>
-
-  <text x="1026" y="581" class="node-title">3. Compare</text>
-  <text x="1026" y="607" class="node-copy">Mission value • time</text>
-  <text x="1026" y="630" class="node-copy">Cost • consequences</text>
-
-  <text x="724" y="723" class="node-title">4. Implement candidate</text>
-  <text x="724" y="750" class="node-copy">People + agents execute bounded</text>
-  <text x="724" y="773" class="node-copy">Work Units through ACP</text>
-
-  <text x="454" y="581" class="node-title">5. Prove + release</text>
-  <text x="454" y="607" class="node-copy">Evidence profile, evaluation,</text>
-  <text x="454" y="630" class="node-copy">acceptance, deploy, observe</text>
-
-  <!-- Cross-boundary labels -->
-  <path d="M410 594 L426 594" class="amber-line"/>
-  <text x="414" y="535" class="tiny" text-anchor="end">mediated actions</text>
-  <path d="M1174 594 L1190 594" class="green-line"/>
-  <text x="1184" y="535" class="tiny" text-anchor="end">evidence + posture</text>
-
-  <!-- Stimulus router -->
-  <path d="M533 664 C545 790 620 842 690 866" class="green-line"/>
-  <g filter="url(#shadow)">
-    <rect x="438" y="866" width="724" height="142" rx="22" fill="#0c1929" stroke="#405f7f" stroke-width="2"/>
-  </g>
-  <text x="472" y="898" class="kicker">OPERATIONAL STIMULUS ROUTER</text>
-  <text x="472" y="927" class="node-copy">Observation is classified before the capability changes.</text>
   <g>
-    <rect x="472" y="946" width="200" height="42" rx="12" fill="#163c39" stroke="#4ab59e"/>
-    <rect x="700" y="946" width="200" height="42" rx="12" fill="#21364f" stroke="#5689bc"/>
-    <rect x="928" y="946" width="200" height="42" rx="12" fill="#3f2f15" stroke="#c99a46"/>
-    <text x="572" y="973" class="small" text-anchor="middle">Approved response</text>
-    <text x="800" y="973" class="small" text-anchor="middle">Investigate</text>
-    <text x="1028" y="973" class="small" text-anchor="middle">Capability change</text>
+    <rect x="540" y="404" width="245" height="120" rx="18" fill="#113353" stroke="#62b8ee" stroke-width="2.5"/>
+    <circle cx="566" cy="430" r="16" fill="#62b8ee"/>
+    <text x="566" y="436" class="number" text-anchor="middle">1</text>
+    <text x="594" y="438" class="card-title">Interpret intent</text>
+    <text x="566" y="478" class="copy">Objective · constraints</text>
+    <text x="566" y="507" class="copy">Trace affected baseline</text>
   </g>
 
-  <!-- Reserved decision return -->
-  <path d="M1162 936 C1490 930 1500 560 1462 306 C1450 228 1418 196 1384 196" class="amber-line"/>
-  <text x="1192" y="910" class="tiny">Objective, permissions, acceptance criteria,</text>
-  <text x="1192" y="929" class="tiny">or envelope change → accountable decision</text>
-
-  <!-- Bottom legend -->
-  <g transform="translate(180 1095)">
-    <circle cx="8" cy="0" r="7" fill="#6ec5ff"/><text x="26" y="5" class="tiny">Engineering flow</text>
-    <circle cx="188" cy="0" r="7" fill="#62dfb8"/><text x="206" y="5" class="tiny">Evidence + feedback</text>
-    <circle cx="404" cy="0" r="7" fill="#f2bd5f"/><text x="422" y="5" class="tiny">Authority boundary</text>
+  <g>
+    <rect x="810" y="404" width="245" height="120" rx="18" fill="#113353" stroke="#62b8ee" stroke-width="2.5"/>
+    <circle cx="836" cy="430" r="16" fill="#62b8ee"/>
+    <text x="836" y="436" class="number" text-anchor="middle">2</text>
+    <text x="864" y="438" class="card-title">Compare options</text>
+    <text x="836" y="478" class="copy">Mission value · time</text>
+    <text x="836" y="507" class="copy">Cost · consequences</text>
   </g>
-  <text x="1420" y="1100" class="tiny" text-anchor="end">Proposed AdamBoas.com architecture • Not an adopted government standard</text>
+
+  <g>
+    <rect x="1080" y="404" width="270" height="120" rx="18" fill="#113353" stroke="#62b8ee" stroke-width="2.5"/>
+    <circle cx="1106" cy="430" r="16" fill="#62b8ee"/>
+    <text x="1106" y="436" class="number" text-anchor="middle">3</text>
+    <text x="1134" y="438" class="card-title">Implement</text>
+    <text x="1106" y="478" class="copy">Bounded Work Units</text>
+    <text x="1106" y="507" class="copy">People + agents via ACP</text>
+  </g>
+
+  <g>
+    <rect x="1080" y="574" width="270" height="120" rx="18" fill="#11443f" stroke="#55d5ad" stroke-width="2.5"/>
+    <circle cx="1106" cy="600" r="16" fill="#55d5ad"/>
+    <text x="1106" y="606" class="number" text-anchor="middle">4</text>
+    <text x="1134" y="608" class="card-title">Prove + release</text>
+    <text x="1106" y="648" class="copy">Independent evaluation</text>
+    <text x="1106" y="677" class="copy">Deploy inside authority</text>
+  </g>
+
+  <g>
+    <rect x="810" y="574" width="245" height="120" rx="18" fill="#11443f" stroke="#55d5ad" stroke-width="2.5"/>
+    <circle cx="836" cy="600" r="16" fill="#55d5ad"/>
+    <text x="836" y="606" class="number" text-anchor="middle">5</text>
+    <text x="864" y="608" class="card-title">Observe + adapt</text>
+    <text x="836" y="648" class="copy">Operational results</text>
+    <text x="836" y="677" class="copy">Retained learning</text>
+  </g>
+
+  <!-- Engineering and learning paths -->
+  <path d="M785 464H800" class="blue-flow"/>
+  <path d="M1055 464H1070" class="blue-flow"/>
+  <path d="M1215 524V564" class="blue-flow"/>
+  <path d="M1080 634H1065" class="green-flow"/>
+  <path d="M810 634H795" class="green-flow"/>
+  <path d="M760 574C742 552 742 540 760 524" class="green-flow"/>
+
+  <!-- Intent, routing, and feedback -->
+  <path d="M670 248V394" class="blue-flow"/>
+  <text x="686" y="326" class="small">assigned intent</text>
+  <path d="M460 637H520V484H530" class="amber-flow"/>
+  <text x="472" y="621" class="small" style="fill:#e6b75c">capability work</text>
+  <path d="M810 666H760V710H485V577H470" class="green-flow"/>
+  <text x="548" y="700" class="small" style="fill:#7fe0c2">operational feedback</text>
+
+  <!-- Control surfaces -->
+  <rect x="540" y="730" width="390" height="138" rx="18" fill="#17263a" stroke="#6686a8" stroke-width="2.5"/>
+  <text x="570" y="774" class="kicker">AGENT CONTROL PLANE</text>
+  <text x="570" y="810" class="band-title">Govern execution</text>
+  <text x="570" y="841" class="copy">Identity + delegation · tools + data</text>
+  <text x="570" y="864" class="copy">Action mediation · stop + revoke</text>
+
+  <rect x="960" y="730" width="390" height="138" rx="18" fill="#123b38" stroke="#55d5ad" stroke-width="2.5"/>
+  <text x="990" y="774" class="kicker">CONTINUOUS ASSURANCE FABRIC</text>
+  <text x="990" y="810" class="band-title">Establish support</text>
+  <text x="990" y="841" class="copy">Validity · independent checks</text>
+  <text x="990" y="864" class="copy">Decision record · release posture</text>
+
+  <!-- Reserved decisions return to the accountable owner -->
+  <path d="M1370 895H1422C1450 895 1472 873 1472 845V254C1472 242 1462 232 1450 232" class="amber-flow"/>
+  <text x="1370" y="894" class="small" text-anchor="end" style="fill:#e6b75c">Change the objective, permissions, acceptance criteria,</text>
+  <text x="1370" y="918" class="small" text-anchor="end" style="fill:#e6b75c">or envelope → return to the mission owner</text>
+
+  <text x="90" y="970" class="small">Proposed AdamBoas.com architecture · not an adopted government standard</text>
 </svg>
