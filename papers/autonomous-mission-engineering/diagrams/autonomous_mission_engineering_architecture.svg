@@ -3,14 +3,14 @@
   <desc id="desc">An accountable mission owner assigns intent through the Agentic Information Enterprise. Inside a bounded Authority to Iterate, operational stimuli are routed to an approved response, investigation, or capability change. Capability changes move through a five-stage loop: interpret intent and trace the baseline, compare responses, implement a bounded change, prove and release, then observe and adapt. The Agent Control Plane governs execution, the Continuous Assurance Fabric establishes whether evidence supports release, and changes to governing conditions return to the accountable owner.</desc>
 
   <defs>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M0 0 10 5 0 10Z" fill="#62b8ee"/>
+    <marker id="arrow-blue" markerUnits="userSpaceOnUse" viewBox="0 0 14 14" refX="12.5" refY="7" markerWidth="14" markerHeight="14" orient="auto">
+      <path d="M1 1L13 7L1 13L4.5 7Z" fill="#62b8ee"/>
     </marker>
-    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M0 0 10 5 0 10Z" fill="#55d5ad"/>
+    <marker id="arrow-green" markerUnits="userSpaceOnUse" viewBox="0 0 14 14" refX="12.5" refY="7" markerWidth="14" markerHeight="14" orient="auto">
+      <path d="M1 1L13 7L1 13L4.5 7Z" fill="#55d5ad"/>
     </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-      <path d="M0 0 10 5 0 10Z" fill="#f2bd5f"/>
+    <marker id="arrow-amber" markerUnits="userSpaceOnUse" viewBox="0 0 14 14" refX="12.5" refY="7" markerWidth="14" markerHeight="14" orient="auto">
+      <path d="M1 1L13 7L1 13L4.5 7Z" fill="#f2bd5f"/>
     </marker>
     <style>
       text { font-family: Inter, Arial, sans-serif; }
@@ -23,9 +23,9 @@
       .small { font-size: 18px; font-weight: 500; fill: #9fb1c3; }
       .route { font-size: 22px; font-weight: 700; fill: #f6f9fc; }
       .number { font-size: 17px; font-weight: 800; fill: #07111f; }
-      .blue-flow { fill: none; stroke: #62b8ee; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-blue); }
-      .green-flow { fill: none; stroke: #55d5ad; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-green); }
-      .amber-flow { fill: none; stroke: #f2bd5f; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-amber); }
+      .blue-flow { fill: none; stroke: #62b8ee; stroke-width: 3.25; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-blue); }
+      .green-flow { fill: none; stroke: #55d5ad; stroke-width: 3.25; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-green); }
+      .amber-flow { fill: none; stroke: #f2bd5f; stroke-width: 3.25; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-amber); }
     </style>
   </defs>
 
@@ -65,25 +65,25 @@
   <text x="295" y="645" class="route" text-anchor="middle">Capability change</text>
 
   <!-- Engineering loop -->
-  <text x="540" y="346" class="kicker">AUTONOMOUS ENGINEERING LOOP</text>
-  <text x="540" y="376" class="copy">Trace every decision from mission outcome to observed result.</text>
+  <text x="530" y="346" class="kicker">AUTONOMOUS ENGINEERING LOOP</text>
+  <text x="530" y="376" class="copy">Trace every decision from mission outcome to observed result.</text>
 
   <g>
-    <rect x="540" y="404" width="245" height="120" rx="18" fill="#113353" stroke="#62b8ee" stroke-width="2.5"/>
-    <circle cx="566" cy="430" r="16" fill="#62b8ee"/>
-    <text x="566" y="436" class="number" text-anchor="middle">1</text>
-    <text x="594" y="438" class="card-title">Interpret intent</text>
-    <text x="566" y="478" class="copy">Objective · constraints</text>
-    <text x="566" y="507" class="copy">Trace affected baseline</text>
+    <rect x="530" y="404" width="240" height="120" rx="18" fill="#113353" stroke="#62b8ee" stroke-width="2.5"/>
+    <circle cx="556" cy="430" r="16" fill="#62b8ee"/>
+    <text x="556" y="436" class="number" text-anchor="middle">1</text>
+    <text x="584" y="438" class="card-title">Interpret intent</text>
+    <text x="556" y="478" class="copy">Objective · constraints</text>
+    <text x="556" y="507" class="copy">Trace affected baseline</text>
   </g>
 
   <g>
-    <rect x="810" y="404" width="245" height="120" rx="18" fill="#113353" stroke="#62b8ee" stroke-width="2.5"/>
-    <circle cx="836" cy="430" r="16" fill="#62b8ee"/>
-    <text x="836" y="436" class="number" text-anchor="middle">2</text>
-    <text x="864" y="438" class="card-title">Compare options</text>
-    <text x="836" y="478" class="copy">Mission value · time</text>
-    <text x="836" y="507" class="copy">Cost · consequences</text>
+    <rect x="805" y="404" width="240" height="120" rx="18" fill="#113353" stroke="#62b8ee" stroke-width="2.5"/>
+    <circle cx="831" cy="430" r="16" fill="#62b8ee"/>
+    <text x="831" y="436" class="number" text-anchor="middle">2</text>
+    <text x="859" y="438" class="card-title">Compare options</text>
+    <text x="831" y="478" class="copy">Mission value · time</text>
+    <text x="831" y="507" class="copy">Cost · consequences</text>
   </g>
 
   <g>
@@ -105,29 +105,28 @@
   </g>
 
   <g>
-    <rect x="810" y="574" width="245" height="120" rx="18" fill="#11443f" stroke="#55d5ad" stroke-width="2.5"/>
-    <circle cx="836" cy="600" r="16" fill="#55d5ad"/>
-    <text x="836" y="606" class="number" text-anchor="middle">5</text>
-    <text x="864" y="608" class="card-title">Observe + adapt</text>
-    <text x="836" y="648" class="copy">Operational results</text>
-    <text x="836" y="677" class="copy">Retained learning</text>
+    <rect x="805" y="574" width="240" height="120" rx="18" fill="#11443f" stroke="#55d5ad" stroke-width="2.5"/>
+    <circle cx="831" cy="600" r="16" fill="#55d5ad"/>
+    <text x="831" y="606" class="number" text-anchor="middle">5</text>
+    <text x="859" y="608" class="card-title">Observe + adapt</text>
+    <text x="831" y="648" class="copy">Operational results</text>
+    <text x="831" y="677" class="copy">Retained learning</text>
   </g>
 
   <!-- Engineering and learning paths -->
-  <path d="M785 464H800" class="blue-flow"/>
-  <path d="M1055 464H1070" class="blue-flow"/>
-  <path d="M1215 524V564" class="blue-flow"/>
-  <path d="M1080 634H1065" class="green-flow"/>
-  <path d="M810 634H795" class="green-flow"/>
-  <path d="M760 574C742 552 742 540 760 524" class="green-flow"/>
+  <path d="M770 464H798" class="blue-flow"/>
+  <path d="M1045 464H1073" class="blue-flow"/>
+  <path d="M1215 524V567" class="blue-flow"/>
+  <path d="M1080 634H1052" class="green-flow"/>
+  <path d="M805 634H780Q768 634 768 622V556Q768 544 756 544H650Q638 544 638 532" class="green-flow"/>
 
   <!-- Intent, routing, and feedback -->
-  <path d="M670 248V394" class="blue-flow"/>
-  <text x="686" y="326" class="small">assigned intent</text>
-  <path d="M460 637H520V484H530" class="amber-flow"/>
-  <text x="472" y="621" class="small" style="fill:#e6b75c">capability work</text>
-  <path d="M810 666H760V710H485V577H470" class="green-flow"/>
-  <text x="548" y="700" class="small" style="fill:#7fe0c2">operational feedback</text>
+  <path d="M500 248V386H650V397" class="blue-flow"/>
+  <text x="484" y="334" class="small" text-anchor="end">assigned intent</text>
+  <path d="M460 637H512V494H523" class="amber-flow"/>
+  <text x="474" y="622" class="small" style="fill:#e6b75c">capability work</text>
+  <path d="M805 666H760Q750 666 750 676V700Q750 710 740 710H496Q486 710 486 700V587Q486 577 476 577H470" class="green-flow"/>
+  <text x="612" y="701" class="small" text-anchor="middle" style="fill:#7fe0c2">operational feedback</text>
 
   <!-- Control surfaces -->
   <rect x="540" y="730" width="390" height="138" rx="18" fill="#17263a" stroke="#6686a8" stroke-width="2.5"/>
@@ -143,9 +142,10 @@
   <text x="990" y="864" class="copy">Decision record · release posture</text>
 
   <!-- Reserved decisions return to the accountable owner -->
-  <path d="M1370 895H1422C1450 895 1472 873 1472 845V254C1472 242 1462 232 1450 232" class="amber-flow"/>
-  <text x="1370" y="894" class="small" text-anchor="end" style="fill:#e6b75c">Change the objective, permissions, acceptance criteria,</text>
-  <text x="1370" y="918" class="small" text-anchor="end" style="fill:#e6b75c">or envelope → return to the mission owner</text>
+  <rect x="940" y="882" width="430" height="48" rx="12" fill="#2b2314" stroke="#9f7830" stroke-width="1.5"/>
+  <text x="1350" y="902" class="small" text-anchor="end" style="fill:#e6b75c">Change objective, permissions, acceptance criteria, or envelope</text>
+  <text x="1350" y="922" class="small" text-anchor="end" style="fill:#e6b75c">Reserved decision · return to mission owner</text>
+  <path d="M1370 906H1438V258H1400V240" class="amber-flow"/>
 
   <text x="90" y="970" class="small">Proposed AdamBoas.com architecture · not an adopted government standard</text>
 </svg>
