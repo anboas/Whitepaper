@@ -18,6 +18,7 @@
       .page-subtitle { font-size: 22px; font-weight: 450; fill: #a9b9cb; }
       .kicker { font-size: 16px; font-weight: 750; letter-spacing: 2.2px; fill: #b8c8da; }
       .band-title { font-size: 28px; font-weight: 750; fill: #f6f8fb; }
+      .router-title { font-size: 21px; font-weight: 750; fill: #f6f8fb; }
       .card-title { font-size: 24px; font-weight: 750; fill: #f7f9fc; }
       .copy { font-size: 20px; font-weight: 450; fill: #bdcbd9; }
       .small { font-size: 18px; font-weight: 500; fill: #9fb1c3; }
@@ -54,9 +55,9 @@
   <text x="1320" y="314" class="small" text-anchor="middle" style="fill:#e6b75c">Envelope changes return to owner</text>
 
   <!-- Stimulus routing -->
-  <rect x="110" y="382" width="310" height="294" rx="20" fill="#101d30" stroke="#536c88" stroke-width="2.5"/>
+  <rect id="stimulus-router-card" x="110" y="382" width="310" height="294" rx="20" fill="#101d30" stroke="#536c88" stroke-width="2.5"/>
   <text x="142" y="420" class="kicker">STIMULUS ROUTER</text>
-  <text x="142" y="458" class="band-title">Classify before changing</text>
+  <text id="stimulus-router-title" x="142" y="458" class="router-title">Classify before changing</text>
   <text x="142" y="488" class="copy">Route each observation.</text>
 
   <rect x="142" y="518" width="246" height="44" rx="11" fill="#143c36" stroke="#55d5ad" stroke-width="2"/>
