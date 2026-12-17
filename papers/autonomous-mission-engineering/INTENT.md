@@ -4,7 +4,7 @@
 - **Title:** Autonomous Mission Engineering
 - **Subtitle:** Turning Intent and Feedback Into Capability
 - **Author name:** Adam Boas
-- **Date:** December 8, 2026
+- **Date:** December 17, 2026
 - **Audience:** Defense software engineering, acquisition, platform, test, assurance, authorization, and enterprise leaders
 - **Distribution:** Public through adamboas.com
 
@@ -34,6 +34,7 @@
 - ACP-governed execution and operational independence
 - Software Release Evidence Profile
 - DoWI 8430.01 policy connection
+- Joint requirements reform and MEIA/RRAB/JAR institutional connection
 - Illustrative scenario
 - Threats and practical limits
 - Proposal status
@@ -53,6 +54,7 @@
 ## 5) Notes / source material
 - Adam's Summit recollection: Allan Dianic identified "enable patterns of rapid deployment" as something industry needs to provide. This is not a transcript, endorsement, or commitment.
 - Primary public sources are listed in the paper References and site source notes.
+- The November 7, 2025 requirements-reform memorandum supplies authoritative context for JCIDS disestablishment, ranked Key Operational Problems, MEIA experimentation, RRAB decisions, and JAR funding; it does not endorse the proposed architecture.
 - Site slug: `autonomous-mission-engineering`.
 - Public PDF path after sync: `/papers/autonomous-mission-engineering.pdf`.
 

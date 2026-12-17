@@ -41,6 +41,17 @@
    - https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/
    - Used for current Federal terminology: Super Intelligence and SI in place of Artificial Intelligence and AI, while preserving historical source titles.
 
+7. Department of War memorandum, “Reforming the Joint Requirements Process to Accelerate Fielding of Warfighting Capabilities,” November 7, 2025
+   - https://media.defense.gov/2025/nov/10/2003819442/-1/-1/1/reforming-the-joint-requirements-process-to-accelerate-fielding-of-warfighting-capabilities.pdf
+   - Verified direction used in the paper:
+     - Effective disestablishment of JCIDS and reorientation of the JROC around annually ranked Joint Force Key Operational Problems.
+     - Establishment of the Requirements and Resourcing Alignment Board, Mission Engineering and Integration Activity, and Joint Acceleration Reserve.
+     - MEIA responsibilities for early industry engagement, mission-engineering analysis, capability integration, and structured, iterative experimentation campaigns.
+     - RRAB authority to recommend program starts, realignments, terminations, other program changes, and JAR allocations synchronized to the budget cycle.
+     - JAR implementation beginning with the Fiscal Year 2027 budget cycle.
+     - Military Department reviews focused on force design, earlier industry engagement, experimentation-led approaches, performance trades, interoperability, and requirements-resourcing alignment.
+   - Source boundary: the memorandum does not establish or endorse Autonomous Mission Engineering, ACP, CAF, Authority to Iterate, or the Software Release Evidence Profile. It supplies authoritative institutional context for the proposed architecture.
+
 ## Summit recollection
 
 - Adam’s recollection: Allan Dianic identified “enable patterns of rapid deployment” as something industry needs to provide.
