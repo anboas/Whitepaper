@@ -25,6 +25,7 @@ Markdown with YAML frontmatter:
 ---
 title: "..."
 date: 2026-02-06
+updatedDate: 2026-03-01 # optional; never replace the original publication date
 status: published   # published | draft
 type: note
 summary: "..."
@@ -46,6 +47,7 @@ Body...
   - Example: `memos/2026-02-17-dont-put-frontier-ai-under-itar/` → `/writing/2026-02-17-dont-put-frontier-ai-under-itar/`
 - Use `status: draft` in note frontmatter or `MEMO.yml` to keep content off the public site.
 - Keep titles punchy and specific.
+- Treat `date` as immutable publication history. Record a meaningful later revision in optional `updatedDate`; never move `date` forward to make an edit appear newly published.
 
 ## Publish / draft toggle
 - `status: published` → shows up on the public site under `/writing/`

@@ -2,7 +2,8 @@ paper:
   id: autonomous-mission-engineering
   title: "Autonomous Mission Engineering"
   subtitle: "Turning Intent and Feedback Into Capability"
-  date: "December 17, 2026"
+  date: "December 8, 2026"
+  updated_date: "December 17, 2026"
   series_tag: "Proposed Architecture Series"
   status: published
 

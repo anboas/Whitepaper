@@ -5,6 +5,7 @@ paper:
   title: "<Working Title>"
   subtitle: "<Optional>"
   date: "<January 2026>"
+  updated_date: ""
   series_tag: "Whitepaper Series"
 
 author:

@@ -38,6 +38,7 @@ def render_frontmatter(meta: dict) -> str:
     ordered_keys = [
         "title",
         "date",
+        "updatedDate",
         "summary",
         "status",
         "type",
@@ -58,8 +59,8 @@ def render_frontmatter(meta: dict) -> str:
             tags = v or []
             for t in tags:
                 lines.append(f"  - {t}")
-        elif k == "date":
-            lines.append(f"date: {v}")
+        elif k in {"date", "updatedDate"}:
+            lines.append(f"{k}: {v}")
         elif k.endswith("DurationSeconds"):
             lines.append(f"{k}: {v}")
         else:
@@ -81,6 +82,9 @@ def expected_from_memo_yml(data: dict) -> dict:
         "pdfPath": data.get("pdfPath", ""),
         "tags": data.get("tags", []) or [],
     }
+    updated_date = data.get("updatedDate")
+    if updated_date:
+        out["updatedDate"] = updated_date
     podcast_path = str(data.get("podcastPath", data.get("audioPath", "")) or "").strip()
     if podcast_path:
         out["podcastPath"] = podcast_path
