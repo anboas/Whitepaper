@@ -4,7 +4,8 @@
 - **Title:** Autonomous Mission Engineering
 - **Subtitle:** Turning Intent and Feedback Into Capability
 - **Author name:** Adam Boas
-- **Date:** December 17, 2026
+- **Date:** December 8, 2026
+- **Updated:** December 18, 2026
 - **Audience:** Defense software engineering, acquisition, platform, test, assurance, authorization, and enterprise leaders
 - **Distribution:** Public through adamboas.com
 
@@ -20,7 +21,7 @@
 - Publishes as a first-class paper on adamboas.com with canonical PDF, generated HTML, manifest, diagram, and source notes.
 - Distinguishes architectural requirements, illustrative implementation patterns, illustrative behavior, and demonstrated results.
 - Defines router failure behavior, automatic-release limits, operational independence, evidence validity, threat controls, and staged implementation.
-- Maps verified policy claims to DoWI 8430.01 and states the Section 3.6 source limitation.
+- Maps verified policy claims to DoWI 8430.01 and preserves source terminology accurately.
 - Contains no proprietary Sabre or Janus material, private relationship information, or unsupported endorsement.
 
 ## 3) Required sections
